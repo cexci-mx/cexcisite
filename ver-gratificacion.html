@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gratificación — Cinema Canino Streaming</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Bevan&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .video-frame{position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; margin-top:24px;}
+  .video-frame iframe{position:absolute; top:0; left:0; width:100%; height:100%; border:0;}
+  .gate{margin-top:32px; padding:40px 32px; background:rgba(0,0,0,.04); border-radius:6px; text-align:center;}
+  .gate h3{font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; margin-bottom:10px;}
+  .gate p{font-size:14px; opacity:.75; max-width:420px; margin:0 auto 20px;}
+  .gate .btn{cursor:pointer; border:none;}
+  #video-wrap{display:none;}
+  .bunuel-badge{display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:6px 14px 6px 8px; background:rgba(0,0,0,.04); border-radius:20px; text-decoration:none;}
+  .bunuel-badge img{height:20px; display:block;}
+  .bunuel-badge span{font-family:'Poppins',sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; opacity:.75;}
+  .laurels-box{margin-top:28px; padding:22px 24px; background:rgba(0,0,0,.03); border-radius:6px; border-left:3px solid var(--canino-bronze);}
+  .laurels-box h4{font-family:'Poppins',sans-serif; font-weight:700; font-size:14.5px; margin-bottom:12px; letter-spacing:.02em; text-transform:uppercase; color:var(--canino-bronze);}
+  .laurels-box ul{list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .laurels-box li{font-size:14px; opacity:.9; padding-left:18px; position:relative;}
+  .laurels-box li::before{content:"🏆"; position:absolute; left:0; font-size:11px;}
+</style>
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <a href="index.html" class="brandmark">
+      <span class="logo-circle">ce<span class="x">x</span>ci</span>
+      <span class="name">CEXCI</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="index.html#talleres">Talleres</a>
+      <a href="index.html#molino">Molino</a>
+      <a href="index.html#canino">Cinema Canino</a>
+      <a href="index.html#editorial">Editorial</a>
+      <a href="index.html#tienda">Tienda</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="apoyanos.html" class="nav-donate">♥ Donar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="sec-molino" style="padding-top:56px; padding-bottom:80px;">
+    <div class="wrap">
+      <a href="cinema-canino-streaming.html" style="font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; opacity:.6;">← Volver al catálogo de streaming</a>
+      <p class="eyebrow" style="margin-top:22px; color:var(--canino-bronze);">Cinema Canino Streaming</p>
+      <h1 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(28px,4vw,42px); margin-top:10px;">Gratificación</h1>
+      <p class="meta" style="font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; color:var(--canino-bronze); text-transform:uppercase; letter-spacing:.04em; margin-top:6px;">Un cortometraje de Andrés Hernández Covarrubias</p>
+
+      <a href="seleccion-bunuel.html" class="bunuel-badge">
+        <img src="bunuel-logo.png" alt="Escuela Veracruzana de Cine Luis Buñuel">
+        <span>Selección Buñuel →</span>
+      </a>
+
+      <p class="lede" style="margin-top:14px; max-width:600px; font-size:16px; opacity:.85;">Esta película formó parte de la Selección Buñuel en Cinema Canino Streaming.</p>
+
+      <div class="gate">
+        <h3>Disponibilidad temporal concluida</h3>
+        <p>Esta película formó parte de una ventana de exhibición limitada de la Selección Buñuel y ya no está disponible en streaming. Gracias por tu interés — síguenos para enterarte de futuras proyecciones.</p>
+      </div>
+
+      <p style="margin-top:32px; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--canino-bronze);">Sinopsis</p>
+      <p class="lede" style="margin-top:8px; max-width:600px; font-size:16px; opacity:.85;">Alfonso es un hombre que vive inmerso en su trabajo y en sus propias distracciones, dejando en segundo término su vida familiar. El día del cumpleaños de su hijo decide comprarle un regalo; sin embargo, una serie de complicaciones le harán entender el verdadero significado del afecto.</p>
+
+      <div class="ficha" style="max-width:520px; margin-top:24px;">
+        <h5 style="color:var(--canino-bronze);">Ficha técnica</h5>
+        <div class="ficha-row"><span>Año</span><span>2020</span></div>
+        <div class="ficha-row"><span>Duración</span><span>16 min</span></div>
+        <div class="ficha-row"><span>Reparto</span><span>Jorge Lan, Juan Pablo Monterrubio, Linda Montero, Martín Tadeo Zapata, Luis Román</span></div>
+        <div class="ficha-row"><span>Fotografía</span><span>Edgar Sáenz Kuri</span></div>
+        <div class="ficha-row"><span>Producción</span><span>Aguamala Casa Productora</span></div>
+      </div>
+
+      <div class="laurels-box">
+        <h4>Recorrido en festivales</h4>
+        <ul>
+          <li>Ganador Mejor Cortometraje Latinoamericano — Chihuahua International Film Festival</li>
+          <li>Ganador Mejor Cortometraje — Golden Lemur GLIFF (Portugal)</li>
+          <li>Selección Oficial — Rome Independent Prisma Awards (Italia)</li>
+          <li>Selección Oficial — The Lift-Off Sessions (Reino Unido)</li>
+          <li>Selección Oficial — Rotterdam Independent Film Festival (Países Bajos)</li>
+          <li>Selección Oficial — Buenos Aires International Film Festival</li>
+          <li>Seleccionado y galardonado en más de 30 festivales alrededor del mundo</li>
+        </ul>
+      </div>
+
+      <p style="margin-top:24px; max-width:600px; font-size:14px; opacity:.75; line-height:1.6;">Andrés Hernández Covarrubias (México, 1993) es director, guionista y editor egresado de la Escuela Veracruzana de Cine Luis Buñuel. Ha sido jurado del Premio Mezcal en el Festival Internacional de Cine de Guadalajara (2016) y del premio juvenil en el Bogotá International Film Festival (2018).</p>
+
+      <div class="comments-section">
+        <h3>Comentarios</h3>
+        <p class="sub">Los comentarios se revisan antes de publicarse — puede tomar un poco.</p>
+
+        <div id="commentsList">
+          <p class="comment-empty" id="commentEmptyState">Sé la primera persona en comentar sobre <em>Gratificación</em>.</p>
+        </div>
+
+        <div id="commentThanks" class="comment-thanks">¡Gracias! Tu comentario está en revisión — cuando se apruebe, aparecerá aquí.</div>
+
+        <form class="comment-form" id="commentForm-gratificacion" name="comentarios-gratificacion" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="comentarios-gratificacion">
+          <input type="hidden" name="pelicula" value="Gratificación">
+          <p class="hp"><label>No llenes esto: <input name="bot-field"></label></p>
+
+          <label for="name-gratificacion">Nombre</label>
+          <input type="text" id="name-gratificacion" name="nombre" required>
+
+          <label for="comment-gratificacion">Comentario</label>
+          <textarea id="comment-gratificacion" name="comentario" required></textarea>
+
+          <button type="submit" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Enviar comentario</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h5>CEXCI</h5>
+        <p style="max-width:360px; font-size:14px;">Centro de Experimentación Cinematográfica. Querétaro, México.</p>
+      </div>
+      <div>
+        <h5>Explorar</h5>
+        <a href="index.html#talleres">Talleres</a>
+        <a href="index.html#molino">Molino</a>
+        <a href="index.html#canino">Cinema Canino</a>
+        <a href="index.html#editorial">Editorial</a>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <a href="https://instagram.com/cexci.mx" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:cexci.qro@gmail.com">Correo</a>
+        <a href="https://wa.me/524425057004" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CEXCI · Molino · Cinema Canino</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+
+  const commentsListEl = document.getElementById('commentsList');
+  const emptyStateEl = document.getElementById('commentEmptyState');
+  if (commentsListEl && emptyStateEl && commentsListEl.querySelectorAll('.comment-item').length > 0) {
+    emptyStateEl.style.display = 'none';
+  }
+
+  function encodeFormData(data) {
+    return Object.keys(data).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(data[k])).join("&");
+  }
+  const commentForm = document.getElementById('commentForm-gratificacion');
+  if (commentForm) {
+    commentForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(commentForm));
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeFormData(data)
+      }).then(() => {
+        commentForm.style.display = 'none';
+        document.getElementById('commentThanks').style.display = 'block';
+      }).catch(() => {
+        alert('Hubo un problema al enviar tu comentario. Intenta de nuevo.');
+      });
+    });
+  }
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8824a9abda2a48f0a9745580e4fc8cbb"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

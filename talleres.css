@@ -1,0 +1,54 @@
+/* talleres y diplomado 2027-1: se apoya en cexci.css (bandas, .ws-row, .facts, .steps, .price, .tag) */
+.crumbs { display: inline-block; font-weight: 600; font-size: .9rem; text-decoration: none; margin-bottom: clamp(18px, 3vw, 32px); }
+.crumbs:hover { text-decoration: underline; text-underline-offset: .25em; }
+.thero { padding-block: clamp(48px, 8vw, 120px) clamp(40px, 6vw, 88px); }
+.thero .inner { display: grid; gap: clamp(16px, 2.4vw, 28px); justify-items: start; }
+.thero h1.mega { max-width: 16ch; hyphens: auto; overflow-wrap: break-word; }
+.thero .lede { max-width: 38ch; }
+.cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.cols2 h2, .block h2 { font-size: var(--xl); font-weight: 800; letter-spacing: -.045em; line-height: .95; margin-bottom: 18px; text-wrap: balance; }
+.block + .block { margin-top: clamp(36px, 5vw, 64px); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; border-top: 2px solid var(--line); padding-top: 16px; }
+.list li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: baseline; }
+.list li b { font-weight: 800; }
+.big-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 60px); border-top: 2px solid var(--line); }
+.big-facts div { padding-block: 16px; border-bottom: 2px solid var(--line); display: grid; gap: 2px; }
+.big-facts dt { font-size: .9rem; color: var(--dim); font-weight: 500; }
+.big-facts dd { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.inscribe { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: start; margin-top: clamp(32px, 5vw, 64px); }
+.note { border: 2px dashed currentColor; border-radius: 12px; padding: 12px 16px; font-size: .92rem; max-width: 62ch; }
+.month { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 700; letter-spacing: -.02em; margin: clamp(36px, 5vw, 64px) 0 0; }
+.month:first-child { margin-top: 0; }
+.ws-row .xl { font-size: clamp(2rem, 4vw, 3.8rem); }
+.ws-row .xl a { text-decoration: none; }
+.ws-row .xl a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.price small { display: block; font-size: .9rem; font-weight: 500; letter-spacing: 0; color: var(--dim); margin-top: 6px; }
+.price.soon { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.faq details p { margin: 0 0 16px; }
+.facilita { display: grid; gap: 8px; border-top: 2px solid var(--line); padding-top: 16px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.tbl th, .tbl td { text-align: left; padding: 12px 10px 12px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+.tbl th { font-weight: 600; color: var(--dim); font-size: .85rem; }
+.tbl td b { font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+/* formulario */
+.form { display: grid; gap: 18px; max-width: 720px; }
+.form .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.form label span.opt { font-weight: 400; color: var(--dim); }
+.form input[type=text], .form input[type=email], .form input[type=tel], .form input[type=url], .form select, .form textarea {
+  font: inherit; font-weight: 400; font-size: 1rem; color: var(--tinta); background: #fff; border: 2px solid rgba(10,10,10,.35); border-radius: 10px; padding: 12px 14px; width: 100%; box-sizing: border-box; min-height: 48px; }
+.form textarea { min-height: 130px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 3px solid var(--menta); outline-offset: 1px; border-color: var(--tinta); }
+.form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.form legend { font-weight: 600; font-size: .95rem; margin-bottom: 6px; padding: 0; }
+.form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.form .check input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--tinta); }
+.form .checks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.form button { font: inherit; border: 0; cursor: pointer; justify-self: start; font-size: 1rem; padding: .9em 1.8em; }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 860px) {
+  .thero h1.mega { font-size: clamp(2.3rem, 10vw, 5rem); }
+  .cols2, .inscribe, .big-facts, .form .row2 { grid-template-columns: minmax(0, 1fr); }
+}
+.list.wide li { grid-template-columns: 6.8rem 1fr; }

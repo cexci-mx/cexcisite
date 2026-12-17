@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muestra de Cine Mexicano 2026 | Cinema Canino — CEXCI Querétaro</title>
+<meta name="description" content="Cinema Canino · Muestra de Cine Mexicano, del 15 al 29 de agosto en Querétaro. Charlas, funciones presenciales y streaming en conmemoración del Día del Cine Mexicano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Bevan&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  .muestra-hero{ background:radial-gradient(circle at 20% 20%, #0a3319, var(--canino-bg) 70%); color:var(--canino-cream); padding:70px 0 60px; position:relative; overflow:hidden; }
+  .muestra-hero::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:22px; background-image: radial-gradient(circle, rgba(217,169,106,.3) 4px, transparent 4.2px); background-size:38px 38px; background-position:19px center; }
+  .muestra-title{ font-family:'Bebas Neue', sans-serif; letter-spacing:2px; font-size:clamp(46px,7vw,84px); line-height:0.95; color:var(--canino-cream); }
+  .muestra-title .accent{ color:var(--canino-bronze); }
+  .muestra-sub{ font-family:'Poppins',sans-serif; font-weight:600; font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--canino-bronze); margin-bottom:10px; }
+  .muestra-tagline{ font-family:'Bevan',serif; font-style:italic; font-size:22px; color:var(--canino-cream); opacity:.85; margin-top:18px; }
+  .muestra-meta{ margin-top:22px; font-family:'Poppins',sans-serif; font-size:14px; color:var(--canino-cream); opacity:.75; }
+
+  .program{ counter-reset:activity; }
+  .activity{ display:grid; grid-template-columns:90px 1fr; gap:26px; padding:34px 0; border-top:1px solid rgba(217,169,106,.2); position:relative; scroll-margin-top:90px; }
+  .activity:last-child{ border-bottom:1px solid rgba(217,169,106,.2); }
+  @media (max-width:640px){ .activity{ grid-template-columns:56px 1fr; gap:16px; } }
+  .activity-num{ counter-increment:activity; font-family:'Bebas Neue',sans-serif; font-size:52px; color:var(--canino-bronze); opacity:.5; line-height:1; }
+  .activity-num::before{ content: counter(activity, decimal-leading-zero); }
+  .activity h3{ font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:clamp(26px,3.4vw,36px); color:var(--canino-cream); line-height:1.05; }
+  .activity .kicker{ font-family:'Poppins',sans-serif; font-weight:600; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--canino-bronze); margin-bottom:6px; display:block; }
+  .activity p.desc{ font-family:'Work Sans',sans-serif; font-size:14.5px; color:var(--canino-cream); opacity:.85; margin-top:10px; max-width:640px; line-height:1.6; }
+  .activity .meta-row{ display:flex; flex-wrap:wrap; gap:16px; margin-top:14px; font-family:'Poppins',sans-serif; font-size:13px; color:var(--canino-cream); opacity:.75; }
+  .activity .schedule{ margin-top:12px; display:flex; flex-direction:column; gap:4px; font-family:'Work Sans',sans-serif; font-size:13.5px; color:var(--canino-cream); opacity:.8; }
+  .activity .btn-row{ margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+
+  .mini-posters{ display:flex; gap:14px; flex-wrap:wrap; margin-top:20px; }
+  .mini-poster{ width:110px; flex-shrink:0; }
+  .mini-poster img{ width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:4px; border:1px solid var(--canino-bronze); display:block; }
+  .mini-poster .cap{ font-family:'Poppins',sans-serif; font-weight:600; font-size:11px; color:var(--canino-cream); margin-top:6px; line-height:1.3; }
+  .mini-poster .dir{ font-family:'Work Sans',sans-serif; font-size:10px; color:var(--canino-cream); opacity:.6; display:block; margin-top:1px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="index.html" class="brandmark">
+      <span class="logo-circle">ce<span class="x">x</span>ci</span>
+      <span class="name">CEXCI</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="index.html#talleres">Talleres</a>
+      <a href="index.html#molino">Molino</a>
+      <a href="index.html#canino">Cinema Canino</a>
+      <a href="index.html#editorial">Editorial</a>
+      <a href="index.html#tienda">Tienda</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="apoyanos.html" class="nav-donate">♥ Donar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="muestra-hero">
+    <div class="wrap">
+      <a href="cinema-canino.html" style="font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; opacity:.6; color:var(--canino-cream);">← Cinema Canino</a>
+
+      <p class="muestra-sub" style="margin-top:22px;">Cinema Canino</p>
+      <h1 class="muestra-title">MUESTRA DE <span class="accent">CINE MEXICANO</span></h1>
+      <p class="muestra-tagline">"Descentralicemos la pantalla."</p>
+      <p class="muestra-meta">En conmemoración del Día del Cine Mexicano · Del 15 al 29 de agosto · Querétaro · Online y presencial</p>
+      <p style="margin-top:14px; font-family:'Work Sans',sans-serif; font-size:14.5px; color:var(--canino-bronze);">Arranca el sábado 15 con la charla de Eber García García →</p>
+    </div>
+  </section>
+
+  <section class="sec-canino">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--canino-bronze);">Programa</p>
+      <h2 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(24px,3.2vw,32px); margin-top:10px;">Seis actividades, del 15 al 29 de agosto</h2>
+
+      <div class="program" style="margin-top:20px;">
+
+        <!-- 1. RCP -->
+        <div class="activity" id="rcp-charla">
+          <div class="activity-num"></div>
+          <div>
+            <span class="kicker">Charla · Vía Zoom</span>
+            <h3>RCP del Cine Mexicano</h3>
+            <img src="banner-rcp-eber.jpg" alt="RCP del cine mexicano — rescate, conservación, preservación. Charla con Eber García García" style="width:100%; max-width:640px; border-radius:6px; display:block; margin-top:16px; border:1px solid rgba(217,169,106,.3);" loading="lazy">
+            <p class="desc">Charla con <strong>Eber García García</strong> — doctorando en Humanidades y Artes, maestro en Arte Cinematográfico, licenciado en Ciencias y Técnicas de la Comunicación.</p>
+            <div class="meta-row">
+              <span>📅 Sábado 15 de agosto · 12:00h</span>
+              <span>💻 Vía Zoom</span>
+              <span>🎟️ Entrada libre — registro obligatorio</span>
+            </div>
+            <div class="btn-row">
+              <a href="https://us06web.zoom.us/meeting/register/Qsnyj9C8R6m_S3FYM2zJQw" target="_blank" rel="noopener" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Registrarme en Zoom</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Noche Inaugural -->
+        <div class="activity" id="noche-inaugural">
+          <div class="activity-num"></div>
+          <div>
+            <span class="kicker">Función presencial</span>
+            <h3>Noche Inaugural</h3>
+            <img src="banner-noche-inaugural.jpg" alt="Noche Inaugural — Cinema Canino, Muestra de Cine Mexicano. Has de volver Marisol, Dir. Nadia Matías. Buscando a Noriega, Dir. Melnyk Ferman." style="width:100%; max-width:900px; border-radius:6px; display:block; margin-top:16px; border:1px solid rgba(217,169,106,.3);" loading="lazy">
+            <p class="desc" style="margin-top:16px;">Proyección de <em>Has de volver Marisol</em> + <em>Buscando a Noriega</em>, con una breve charla sobre el estado actual del cine mexicano y la presentación oficial de <strong>Cinema Canino Streaming</strong>.</p>
+            <div class="meta-row">
+              <span>📅 Sábado 15 de agosto · 18:00–20:00h</span>
+              <span>📍 La Zacatecana · Casa Museo</span>
+              <span>🎟️ Entrada libre — registro previo</span>
+            </div>
+            <div class="btn-row">
+              <a href="https://muestra-de-cine-mexicano-cinema-canino.boletia.com/" target="_blank" rel="noopener" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Registrarme (gratis)</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Escuela Buñuel -->
+        <div class="activity" id="muestra-bunuel">
+          <div class="activity-num"></div>
+          <div>
+            <span class="kicker">Streaming</span>
+            <h3>Muestra en Línea — Escuela Veracruzana de Cine Luis Buñuel</h3>
+            <img src="bunuel-logo.png" alt="Escuela Veracruzana de Cine Luis Buñuel" style="height:28px; filter:invert(1) brightness(2); margin-top:12px; display:block;" loading="lazy">
+            <p class="desc" style="margin-top:14px;">Cortometrajes de alumnos y egresados de la escuela, disponibles en Cinema Canino Streaming.</p>
+            <div class="meta-row">
+              <span>📅 Disponible del 15 al 23 de agosto</span>
+              <span>💻 Cinema Canino Streaming</span>
+            </div>
+
+            <div class="mini-posters">
+              <div class="mini-poster">
+                <img src="poster-evelina.jpg" alt="Cartel de Evelina" loading="lazy">
+                <span class="cap">Evelina</span>
+                <span class="dir">Mauricio Armas Bravo</span>
+              </div>
+              <div class="mini-poster">
+                <img src="poster-gratificacion.jpg" alt="Cartel de Gratificación" loading="lazy">
+                <span class="cap">Gratificación</span>
+                <span class="dir">Andrés Hernández Covarrubias</span>
+              </div>
+              <div class="mini-poster">
+                <img src="poster-el-condenado.jpg" alt="Cartel de El Condenado" loading="lazy">
+                <span class="cap">El Condenado</span>
+                <span class="dir">Julio Ramos</span>
+              </div>
+              <div class="mini-poster">
+                <img src="poster-mascara-cabellera.jpg" alt="Cartel de Máscara contra Cabellera" loading="lazy">
+                <span class="cap">Máscara contra Cabellera</span>
+                <span class="dir">Julen Martínez</span>
+              </div>
+              <div class="mini-poster">
+                <img src="poster-frente-a-sus-ojos.jpg" alt="Cartel de Frente a sus ojos" loading="lazy">
+                <span class="cap">Frente a sus ojos</span>
+                <span class="dir">Alberto J. Ladrón de Guevara</span>
+              </div>
+            </div>
+            <a href="seleccion-bunuel.html" class="btn ghost" style="margin-top:16px; border-color:var(--canino-cream); color:var(--canino-cream);">Ver la Selección Buñuel completa →</a>
+          </div>
+        </div>
+
+        <!-- 4. Catálogo -->
+        <div class="activity" id="catalogo-streaming">
+          <div class="activity-num"></div>
+          <div>
+            <span class="kicker">Streaming</span>
+            <h3>Catálogo Cinema Canino Streaming</h3>
+            <p class="desc"><em>Tochan</em>, <em>En busca del Apalamich</em>, <em>Has de volver Marisol</em>, <em>El Viaje</em>, <em>Buscando a Noriega</em> y más documentales — disponibles para ver cuando quieras.</p>
+            <div class="meta-row">
+              <span>📅 Disponible del 15 al 29 de agosto</span>
+            </div>
+
+            <div class="mini-posters">
+              <div class="mini-poster">
+                <img src="poster-apalamich.jpg" alt="Cartel de En Busca del Apalamich" loading="lazy">
+                <span class="cap">En Busca del Apalamich</span>
+                <span class="dir">Amadeo Marín</span>
+              </div>
+              <div class="mini-poster">
+                <img src="poster-marisol.jpg" alt="Cartel de Has de volver, Marisol" loading="lazy">
+                <span class="cap">Has de volver, Marisol</span>
+                <span class="dir">Nadia Matías · presencial y streaming</span>
+              </div>
+              <div class="mini-poster">
+                <img src="poster-el-viaje.jpg" alt="Cartel de El Viaje" loading="lazy">
+                <span class="cap">El Viaje</span>
+                <span class="dir">Axel Martínez Rodríguez</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <a href="cinema-canino-streaming.html" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Ver catálogo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. La Casa -->
+        <div class="activity" id="la-casa">
+          <div class="activity-num"></div>
+          <div>
+            <span class="kicker">Función presencial</span>
+            <h3>La Casa, de Eva Villaseñor</h3>
+            <p class="desc">Sinopsis, ficha completa y créditos en la página del evento.</p>
+            <div class="meta-row">
+              <span>📅 Sábado 22 de agosto</span>
+              <span>📍 Centro Cultural Casa del Faldón</span>
+              <span>🎟️ Entrada libre</span>
+            </div>
+            <div class="schedule">
+              <span>17:00h — Charla: García Márquez y el cine</span>
+              <span>18:00h — Proyección de La Casa</span>
+              <span>19:00h — Cine-Diálogos</span>
+            </div>
+            <div class="btn-row">
+              <a href="https://la-casa-cinema-canino.boletia.com/" target="_blank" rel="noopener" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Registrarme (gratis)</a>
+              <a href="cinema-canino.html" class="btn ghost" style="border-color:var(--canino-cream); color:var(--canino-cream);">Ver ficha completa</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Cierre -->
+        <div class="activity" id="cierre-muestra">
+          <div class="activity-num"></div>
+          <div>
+            <span class="kicker">Función de clausura · Con causa</span>
+            <h3>Cine en la Hacienda — Los reyes del pueblo que no existe</h3>
+            <p class="desc">Función de clausura en la Hacienda Tlacote El Bajo, de Dano García. A beneficio de Casa Hogar San Pablo I.A.P.</p>
+            <div class="meta-row">
+              <span>📅 Sábado 29 de agosto</span>
+              <span>📍 Hacienda Tlacote El Bajo</span>
+              <span>🎟️ $100 MXN</span>
+            </div>
+            <div class="schedule">
+              <span>17:30h — Recepción</span>
+              <span>18:30h — Charla</span>
+              <span>19:00h — Proyección</span>
+            </div>
+            <div class="btn-row">
+              <a href="cine-hacienda-los-reyes-del-pueblo.html" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Ver evento y comprar boletos →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h5>CEXCI</h5>
+        <p style="max-width:360px; font-size:14px;">Centro de Experimentación Cinematográfica. Querétaro, México.</p>
+      </div>
+      <div>
+        <h5>Explorar</h5>
+        <a href="cinema-canino.html">Cinema Canino</a>
+        <a href="cinema-canino-streaming.html">Streaming</a>
+        <a href="index.html#molino">Molino</a>
+        <a href="index.html#talleres">Talleres</a>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <a href="https://instagram.com/cexci.mx" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:cexci.qro@gmail.com">Correo</a>
+        <a href="https://wa.me/524425057004" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CEXCI · Molino · Cinema Canino</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8824a9abda2a48f0a9745580e4fc8cbb"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

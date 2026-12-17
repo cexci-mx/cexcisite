@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apóyanos — CEXCI</title>
+<meta name="description" content="Apoya a CEXCI: sostenemos una ventana de exhibición de cine gratuita, producción documental independiente y talleres a bajo costo en Querétaro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Bevan&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  .support-hero{ background:var(--mint); padding:90px 0 70px; }
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:44px; }
+  @media (max-width:780px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-card{ background:var(--black); color:var(--white); padding:28px 24px; border-radius:6px; }
+  .why-card h3{ font-family:'Poppins',sans-serif; font-size:19px; margin-bottom:10px; color:var(--mint); }
+  .why-card p{ font-size:14px; opacity:.8; line-height:1.6; }
+  .transparency{ margin-top:44px; padding:26px 28px; background:rgba(0,0,0,.04); border-radius:6px; border-left:4px solid var(--mint-deep); }
+  .transparency h4{ font-family:'Poppins',sans-serif; font-size:17px; margin-bottom:8px; }
+  .transparency p{ font-size:14px; opacity:.8; line-height:1.6; }
+  .donate-cta{ margin-top:48px; text-align:center; padding:44px 30px; background:var(--black); border-radius:8px; }
+  .donate-cta p{ color:var(--mint); font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; margin-bottom:20px; }
+  .other-ways{ margin-top:56px; }
+  .other-ways ul{ margin-top:16px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .other-ways li{ font-size:15px; opacity:.85; padding-left:22px; position:relative; }
+  .other-ways li::before{ content:"—"; position:absolute; left:0; opacity:.5; }
+  .fine-print{ margin-top:40px; font-size:13px; opacity:.6; max-width:600px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="index.html" class="brandmark">
+      <span class="logo-circle">ce<span class="x">x</span>ci</span>
+      <span class="name">CEXCI</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="index.html#talleres">Talleres</a>
+      <a href="index.html#molino">Molino</a>
+      <a href="index.html#canino">Cinema Canino</a>
+      <a href="index.html#editorial">Editorial</a>
+      <a href="index.html#tienda">Tienda</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="https://link.mercadopago.com.mx/cexci" target="_blank" rel="noopener" class="nav-donate">♥ Donar</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <section class="support-hero">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--black); opacity:.7;">Apóyanos</p>
+      <h1 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(32px,5vw,50px); margin-top:12px; max-width:700px;">Que viva el cine en comunidad — pero eso también hay que sostenerlo.</h1>
+      <p class="lede" style="margin-top:18px; max-width:600px; font-size:17px;">No cobramos por ver nuestras películas. Creemos que el cine debe circular libremente. Pero sostener esta ventana abierta tiene un costo real — y ahí es donde entras tú.</p>
+    </div>
+  </section>
+
+  <section class="sec-cexci">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--mint-deep);">¿Qué estás apoyando?</p>
+      <h2 style="font-size:clamp(24px,3.2vw,34px); margin-top:10px;">Tu donativo sostiene tres cosas concretas</h2>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Ventana de exhibición abierta</h3>
+          <p>El hospedaje y la transmisión de cada película tienen un costo real por cada persona que la ve. Tu apoyo mantiene esa ventana abierta y gratuita.</p>
+        </div>
+        <div class="why-card">
+          <h3>Proyectos locales</h3>
+          <p>Producciones de Molino y funciones de Cinema Canino en espacios comunitarios e históricos de Querétaro — cine hecho y exhibido fuera del circuito central.</p>
+        </div>
+        <div class="why-card">
+          <h3>Formación a bajo costo</h3>
+          <p>Talleres accesibles para quien nunca ha tocado una cámara. Cada donativo nos ayuda a mantener precios bajos sin sacrificar calidad.</p>
+        </div>
+      </div>
+
+      <div class="transparency">
+        <h4>Con transparencia</h4>
+        <p>No somos una fundación grande — somos un proyecto autogestivo chico. Cada peso que donas se queda directo en sostener lo de arriba, no en estructura ni intermediarios.</p>
+      </div>
+
+      <div class="donate-cta">
+        <p>¿Nos apoyas?</p>
+        <a href="https://link.mercadopago.com.mx/cexci" target="_blank" rel="noopener" class="btn" style="background:var(--mint); color:var(--black); padding:16px 40px; font-size:15px;">Donar ahora</a>
+      </div>
+
+      <div class="other-ways">
+        <p class="eyebrow" style="color:var(--mint-deep);">Otras formas de apoyar</p>
+        <ul>
+          <li>Comparte nuestras películas o funciones con alguien que creas que les interese</li>
+          <li>Toma un taller — sostienes el proyecto igual, y te llevas algo tú también</li>
+          <li>Ven a una función de Cinema Canino</li>
+          <li>Síguenos en <a href="https://instagram.com/cexci.mx" target="_blank" rel="noopener" style="text-decoration:underline;">Instagram</a> y comenta, comparte, cuéntale a alguien más</li>
+        </ul>
+      </div>
+
+      <p class="fine-print">CEXCI opera como proyecto independiente; los donativos no son deducibles de impuestos.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h5>CEXCI</h5>
+        <p style="max-width:360px; font-size:14px;">Centro de Experimentación Cinematográfica. Querétaro, México.</p>
+      </div>
+      <div>
+        <h5>Explorar</h5>
+        <a href="index.html#talleres">Talleres</a>
+        <a href="index.html#molino">Molino</a>
+        <a href="index.html#canino">Cinema Canino</a>
+        <a href="index.html#editorial">Editorial</a>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <a href="https://instagram.com/cexci.mx" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:cexci.qro@gmail.com">Correo</a>
+        <a href="https://wa.me/524425057004" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CEXCI · Molino · Cinema Canino</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8824a9abda2a48f0a9745580e4fc8cbb"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

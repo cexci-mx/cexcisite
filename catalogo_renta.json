@@ -1,0 +1,2749 @@
+{
+ "version": "v4 (2026-10)",
+ "moneda": "MXN",
+ "iva": "Precios sin IVA",
+ "niveles": {
+  "estudiante": {
+   "descuento_vs_comercial": 0.45,
+   "deposito_pct": 0.08,
+   "deposito_tope": 4000
+  },
+  "independiente": {
+   "descuento_vs_comercial": 0.25,
+   "deposito_pct": 0.12,
+   "deposito_tope": 7000
+  },
+  "comercial": {
+   "descuento_vs_comercial": 0,
+   "deposito_pct": 0.2,
+   "deposito_tope": 15000
+  }
+ },
+ "multiplicador_dias": {
+  "1": 1,
+  "2": 1.7,
+  "3": 2.2,
+  "4": 2.65,
+  "5": 3.1,
+  "6": 3.55,
+  "7": 4.0,
+  "semana_adicional": 3.75,
+  "maximo_dias": 30,
+  "nota": "Primera semana ×4; cada semana completa adicional ×3.75; los días sueltos que sobran usan la tabla de 1 a 6 días. Más de 30 días: cotizar."
+ },
+ "descuento_por_kit": 0.1,
+ "reglas_pendientes": [
+  "Redondeo del depósito a $500",
+  "Descuento por carrito mixto de piezas sueltas",
+  "Día extra por nivel ([50%], [60%], [75%])",
+  "Eventos en vivo: ¿se rentan con cotización o no?"
+ ],
+ "kits": [
+  {
+   "id": "K01",
+   "nombre": "Cámara GH6 completa",
+   "para_que": "Cuerpo listo para grabar, sin lente.",
+   "incluye": "GH6 + rig SmallRig con manija, 3 baterías BLK22 con cargador, 2 tarjetas CFexpress B con lector, estuche rígido.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "BAT-01",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-03",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-01",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 2090,
+    "independiente": 1570,
+    "estudiante": 1150
+   },
+   "tarifa_3_dias": {
+    "estudiante": 2530,
+    "independiente": 3450,
+    "comercial": 4600
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 6000,
+    "comercial": 10500
+   },
+   "imagen": "/img/renta/K01.jpg"
+  },
+  {
+   "id": "K02",
+   "nombre": "Cámara GH5 completa",
+   "para_que": "Segunda cámara lista para grabar, sin lente.",
+   "incluye": "GH5 + cage SmallRig, 3 baterías BLF19 con cargador, 2 tarjetas SD V60 de 128 GB.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "BAT-04",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-05",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-04",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-04",
+     "cantidad": 2
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 1020,
+    "independiente": 770,
+    "estudiante": 560
+   },
+   "tarifa_3_dias": {
+    "estudiante": 1230,
+    "independiente": 1690,
+    "comercial": 2240
+   },
+   "deposito": {
+    "estudiante": 1500,
+    "independiente": 2000,
+    "comercial": 3500
+   },
+   "imagen": "/img/renta/K02.jpg"
+  },
+  {
+   "id": "K03",
+   "nombre": "Lentes Sigma 16 + 56 y Laowa 7.5",
+   "para_que": "Trío ligero para Micro 4/3; autofoco en los dos Sigma.",
+   "incluye": "Sigma 16 mm f/1.4 y Sigma 56 mm f/1.4 (autofoco) más Laowa 7.5 mm f/2 (manual).",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "LEN-10",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-11",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-12",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 1040,
+    "independiente": 780,
+    "estudiante": 570
+   },
+   "tarifa_3_dias": {
+    "estudiante": 1250,
+    "independiente": 1720,
+    "comercial": 2290
+   },
+   "deposito": {
+    "estudiante": 1500,
+    "independiente": 2500,
+    "comercial": 4000
+   },
+   "imagen": "/img/renta/K03.jpg"
+  },
+  {
+   "id": "K04",
+   "nombre": "Lentes vintage Canon FD 28 + 50",
+   "para_que": "Look vintage con lentes Canon FD.",
+   "incluye": "Canon FD 28 mm y 50 mm con adaptador a M4/3.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "LEN-06",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-08",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 430,
+    "independiente": 320,
+    "estudiante": 240
+   },
+   "tarifa_3_dias": {
+    "estudiante": 530,
+    "independiente": 700,
+    "comercial": 950
+   },
+   "deposito": {
+    "estudiante": 500,
+    "independiente": 500,
+    "comercial": 1000
+   },
+   "imagen": "/img/renta/K04.jpg"
+  },
+  {
+   "id": "K05",
+   "nombre": "Sonido Boom Audio-Technica",
+   "para_que": "Entrevistas y diálogo con micrófono en pértiga.",
+   "incluye": "Tascam DR-40 con pilas, AT875R con dead cat, boompole Neewer, cable XLR, audífonos, estuche rígido de sonido.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-01",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-02",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-05",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-06",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-09",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-10",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-11",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-02",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 760,
+    "independiente": 570,
+    "estudiante": 420
+   },
+   "tarifa_3_dias": {
+    "estudiante": 920,
+    "independiente": 1250,
+    "comercial": 1670
+   },
+   "deposito": {
+    "estudiante": 1000,
+    "independiente": 1500,
+    "comercial": 2500
+   },
+   "imagen": "/img/renta/K05.jpg"
+  },
+  {
+   "id": "K06",
+   "nombre": "Sonido Boom Boya",
+   "para_que": "Igual que el anterior con el Boya BM6060.",
+   "incluye": "Tascam DR-40 con pilas, BM6060 con dead cat, boompole Neewer, cable XLR, audífonos, estuche rígido de sonido.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-01",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-02",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-07",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-08",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-09",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-10",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-11",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-02",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 670,
+    "independiente": 500,
+    "estudiante": 370
+   },
+   "tarifa_3_dias": {
+    "estudiante": 810,
+    "independiente": 1100,
+    "comercial": 1470
+   },
+   "deposito": {
+    "estudiante": 1000,
+    "independiente": 1500,
+    "comercial": 2000
+   },
+   "imagen": "/img/renta/K06.jpg"
+  },
+  {
+   "id": "K07",
+   "nombre": "Sonido Completo (Boom + Lav)",
+   "para_que": "Entrevistas con respaldo de lavalier.",
+   "incluye": "Todo el Kit K05 + lav inalámbrico Comica BoomX-U2.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-01",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-02",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-03",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-05",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-06",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-09",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-10",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-11",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-02",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 1190,
+    "independiente": 890,
+    "estudiante": 650
+   },
+   "tarifa_3_dias": {
+    "estudiante": 1430,
+    "independiente": 1960,
+    "comercial": 2620
+   },
+   "deposito": {
+    "estudiante": 1000,
+    "independiente": 2000,
+    "comercial": 3000
+   },
+   "imagen": "/img/renta/K07.jpg"
+  },
+  {
+   "id": "K08",
+   "nombre": "Luz Compacto 2 × CL60",
+   "para_que": "Entrevista sencilla o video corporativo.",
+   "incluye": "2 Colbor CL60, 2 baby stands de acero, 4 costales, regleta de 6 tomas y extensión de 10 m.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "ENE-04",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 990,
+    "independiente": 740,
+    "estudiante": 540
+   },
+   "tarifa_3_dias": {
+    "estudiante": 1190,
+    "independiente": 1630,
+    "comercial": 2180
+   },
+   "deposito": {
+    "estudiante": 500,
+    "independiente": 1000,
+    "comercial": 1500
+   },
+   "imagen": "/img/renta/K08.jpg"
+  },
+  {
+   "id": "K09",
+   "nombre": "Luz 3 puntos",
+   "para_que": "Principal, relleno y contra.",
+   "incluye": "Ulanzi 200 W con softbox 90 cm en C-stand, 2 CL60 en baby stands, reflector 5 en 1, costales, clamps, extensión 15 m y regleta.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "ENE-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-01",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "GRP-05",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-01",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "LUZ-03",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 1880,
+    "independiente": 1410,
+    "estudiante": 1030
+   },
+   "tarifa_3_dias": {
+    "estudiante": 2270,
+    "independiente": 3100,
+    "comercial": 4140
+   },
+   "deposito": {
+    "estudiante": 1000,
+    "independiente": 2000,
+    "comercial": 3000
+   },
+   "imagen": "/img/renta/K09.jpg"
+  },
+  {
+   "id": "K10",
+   "nombre": "Luz Cine completo",
+   "para_que": "Set de cine con control de luz.",
+   "incluye": "Ulanzi + 2 CL60, softbox, snoot y reflector, 2 C-stands con brazo y gobo, 5 baby stands, 8 costales, 4 clamps, 5 en 1, bandera negra, marco de difusión, gaffer, extensiones y regletas.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "ENE-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-04",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-06",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-01",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 3
+    },
+    {
+     "id": "GRP-03",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 8
+    },
+    {
+     "id": "GRP-05",
+     "cantidad": 4
+    },
+    {
+     "id": "GRP-07",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-08",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-09",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-10",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-01",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "LUZ-03",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-04",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-05",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 2680,
+    "independiente": 2010,
+    "estudiante": 1470
+   },
+   "tarifa_3_dias": {
+    "estudiante": 3230,
+    "independiente": 4420,
+    "comercial": 5900
+   },
+   "deposito": {
+    "estudiante": 2000,
+    "independiente": 3000,
+    "comercial": 4500
+   },
+   "imagen": "/img/renta/K10.jpg"
+  },
+  {
+   "id": "K11",
+   "nombre": "Kit Ligero",
+   "para_que": "Una cámara, voz con lav y luz sencilla.",
+   "incluye": "Cámara GH6 completa + trípode + Rokinon 35 mm + Luz Compacto + lav Comica.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-03",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-01",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-03",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-04",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "LEN-02",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "MEM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-01",
+     "cantidad": 1
+    },
+    {
+     "id": "TRI-01",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 4190,
+    "independiente": 3140,
+    "estudiante": 2300
+   },
+   "tarifa_3_dias": {
+    "estudiante": 5060,
+    "independiente": 6910,
+    "comercial": 9220
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 7000,
+    "comercial": 15000
+   },
+   "imagen": "/img/renta/K11.jpg"
+  },
+  {
+   "id": "K12",
+   "nombre": "Kit Documental",
+   "para_que": "Documental o entrevista con luz de 3 puntos y boom.",
+   "incluye": "Cámara GH6 completa + trípode + monitor con baterías + Rokinon 35 mm + ND 77 mm + Luz 3 puntos + Sonido Completo.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-01",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-02",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-03",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-05",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-06",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-09",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-10",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-11",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-01",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-03",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "FIL-01",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-01",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "GRP-05",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-02",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-01",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "LUZ-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-03",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-01",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-02",
+     "cantidad": 1
+    },
+    {
+     "id": "TRI-01",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 6170,
+    "independiente": 4630,
+    "estudiante": 3390
+   },
+   "tarifa_3_dias": {
+    "estudiante": 7460,
+    "independiente": 10190,
+    "comercial": 13570
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 7000,
+    "comercial": 15000
+   },
+   "imagen": "/img/renta/K12.jpg"
+  },
+  {
+   "id": "K13",
+   "nombre": "Cine Indie",
+   "para_que": "Corto o documental con luz, sonido y monitor.",
+   "incluye": "Cámara GH6 completa + trípode + monitor con baterías + Rokinon 35 mm + ND 77 mm + Luz 3 puntos + Sonido Boom + V-mount.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-01",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-02",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-05",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-06",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-09",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-10",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-11",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-01",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-02",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-03",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-01",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "FIL-01",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-01",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "GRP-05",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-02",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-01",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "LUZ-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-03",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-01",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-02",
+     "cantidad": 1
+    },
+    {
+     "id": "TRI-01",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 5960,
+    "independiente": 4470,
+    "estudiante": 3280
+   },
+   "tarifa_3_dias": {
+    "estudiante": 7220,
+    "independiente": 9830,
+    "comercial": 13110
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 7000,
+    "comercial": 15000
+   },
+   "imagen": "/img/renta/K13.jpg"
+  },
+  {
+   "id": "K14",
+   "nombre": "Kit Ligero GH5",
+   "para_que": "Una cámara, voz con lav y luz sencilla, más económico que el de GH6.",
+   "incluye": "Cámara GH5 completa + trípode + Sigma 56 mm + Luz Compacto + lav Comica.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-03",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-04",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-05",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-04",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-04",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "LEN-11",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "MEM-04",
+     "cantidad": 2
+    },
+    {
+     "id": "TRI-01",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 3110,
+    "independiente": 2330,
+    "estudiante": 1710
+   },
+   "tarifa_3_dias": {
+    "estudiante": 3760,
+    "independiente": 5130,
+    "comercial": 6840
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 5500,
+    "comercial": 9500
+   },
+   "imagen": "/img/renta/K14.jpg"
+  },
+  {
+   "id": "K15",
+   "nombre": "Cine Indie GH5",
+   "para_que": "Corto o documental con tres lentes Micro 4/3.",
+   "incluye": "Cámara GH5 completa + trípode + monitor con baterías + Sigma 16, Sigma 56 y Laowa 7.5 + ND 55 mm con anillos + Luz 3 puntos + Sonido Boom + V-mount.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "AUD-01",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-02",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-05",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-06",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-09",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-10",
+     "cantidad": 1
+    },
+    {
+     "id": "AUD-11",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-04",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-05",
+     "cantidad": 1
+    },
+    {
+     "id": "BAT-06",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-04",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-01",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-03",
+     "cantidad": 1
+    },
+    {
+     "id": "ENE-05",
+     "cantidad": 1
+    },
+    {
+     "id": "FIL-02",
+     "cantidad": 1
+    },
+    {
+     "id": "FIL-03",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-01",
+     "cantidad": 1
+    },
+    {
+     "id": "GRP-02",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-04",
+     "cantidad": 4
+    },
+    {
+     "id": "GRP-05",
+     "cantidad": 2
+    },
+    {
+     "id": "GRP-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-10",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-11",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-12",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-01",
+     "cantidad": 1
+    },
+    {
+     "id": "LUZ-02",
+     "cantidad": 2
+    },
+    {
+     "id": "LUZ-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-04",
+     "cantidad": 2
+    },
+    {
+     "id": "MON-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MON-03",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-02",
+     "cantidad": 1
+    },
+    {
+     "id": "TRI-01",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 5560,
+    "independiente": 4170,
+    "estudiante": 3060
+   },
+   "tarifa_3_dias": {
+    "estudiante": 6730,
+    "independiente": 9170,
+    "comercial": 12230
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 7000,
+    "comercial": 15000
+   },
+   "imagen": "/img/renta/K15.jpg"
+  },
+  {
+   "id": "K16",
+   "nombre": "Lentes Canon FD con speedbooster",
+   "para_que": "Look vintage con más luz: el speedbooster 0.71× amplía el encuadre.",
+   "incluye": "Canon FD 28 mm y 50 mm con speedbooster FD → M4/3.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "LEN-06",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-09",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 630,
+    "independiente": 470,
+    "estudiante": 350
+   },
+   "tarifa_3_dias": {
+    "estudiante": 770,
+    "independiente": 1030,
+    "comercial": 1390
+   },
+   "deposito": {
+    "estudiante": 500,
+    "independiente": 1000,
+    "comercial": 1500
+   },
+   "imagen": "/img/renta/K16.jpg"
+  },
+  {
+   "id": "K17",
+   "nombre": "Cámara vintage GH6 + FD",
+   "para_que": "Cámara y lentes vintage listos para grabar.",
+   "incluye": "Cámara GH6 completa (rig, 3 baterías, 2 tarjetas, estuche) + Canon FD 28 y 50 + speedbooster.",
+   "estado": "Listo para rentar",
+   "piezas": [
+    {
+     "id": "BAT-01",
+     "cantidad": 3
+    },
+    {
+     "id": "BAT-03",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "CAM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-01",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-02",
+     "cantidad": 1
+    },
+    {
+     "id": "MEM-03",
+     "cantidad": 1
+    },
+    {
+     "id": "TRA-01",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-06",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-07",
+     "cantidad": 1
+    },
+    {
+     "id": "LEN-09",
+     "cantidad": 1
+    }
+   ],
+   "tarifa_dia": {
+    "comercial": 2720,
+    "independiente": 2040,
+    "estudiante": 1500
+   },
+   "tarifa_3_dias": {
+    "estudiante": 3300,
+    "independiente": 4490,
+    "comercial": 5980
+   },
+   "deposito": {
+    "estudiante": 4000,
+    "independiente": 7000,
+    "comercial": 12000
+   },
+   "imagen": "/img/renta/K17.jpg"
+  }
+ ],
+ "piezas": [
+  {
+   "id": "AUD-01",
+   "nombre": "Grabadora Tascam DR-40",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 200,
+    "independiente": 150,
+    "estudiante": 110
+   },
+   "deposito_base": {
+    "estudiante": 400,
+    "independiente": 600,
+    "comercial": 1000
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-01.jpg"
+  },
+  {
+   "id": "AUD-02",
+   "nombre": "Pilas AA recargables ×8 + cargador",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 48,
+    "independiente": 72,
+    "comercial": 120
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-02.jpg"
+  },
+  {
+   "id": "AUD-03",
+   "nombre": "Lav inalámbrico Comica BoomX-U2",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 480,
+    "independiente": 360,
+    "estudiante": 260
+   },
+   "deposito_base": {
+    "estudiante": 224,
+    "independiente": 336,
+    "comercial": 560
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-03.jpg"
+  },
+  {
+   "id": "AUD-04",
+   "nombre": "Lav inalámbrico Hollyland Lark M2",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 480,
+    "independiente": 360,
+    "estudiante": 260
+   },
+   "deposito_base": {
+    "estudiante": 224,
+    "independiente": 336,
+    "comercial": 560
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-04.jpg"
+  },
+  {
+   "id": "AUD-05",
+   "nombre": "Micrófono Audio-Technica AT875R",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 350,
+    "independiente": 260,
+    "estudiante": 190
+   },
+   "deposito_base": {
+    "estudiante": 280,
+    "independiente": 420,
+    "comercial": 700
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-05.jpg"
+  },
+  {
+   "id": "AUD-06",
+   "nombre": "Dead cat para AT875R",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-06.jpg"
+  },
+  {
+   "id": "AUD-07",
+   "nombre": "Micrófono Boya BY-BM6060",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 250,
+    "independiente": 190,
+    "estudiante": 140
+   },
+   "deposito_base": {
+    "estudiante": 176,
+    "independiente": 264,
+    "comercial": 440
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-07.jpg"
+  },
+  {
+   "id": "AUD-08",
+   "nombre": "Dead cat para BM6060",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-08.jpg"
+  },
+  {
+   "id": "AUD-09",
+   "nombre": "Boompole Neewer NW-7000",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 100,
+    "independiente": 80,
+    "estudiante": 60
+   },
+   "deposito_base": {
+    "estudiante": 84,
+    "independiente": 126,
+    "comercial": 209
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-09.jpg"
+  },
+  {
+   "id": "AUD-10",
+   "nombre": "Cable XLR 5 m",
+   "categoria": "Audio",
+   "cantidad": 3,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 50,
+    "independiente": 40,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 28,
+    "independiente": 42,
+    "comercial": 70
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-10.jpg"
+  },
+  {
+   "id": "AUD-11",
+   "nombre": "Audífonos cerrados de monitoreo",
+   "categoria": "Audio",
+   "cantidad": 2,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 80,
+    "independiente": 60,
+    "estudiante": 40
+   },
+   "deposito_base": {
+    "estudiante": 64,
+    "independiente": 96,
+    "comercial": 160
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/AUD-11.jpg"
+  },
+  {
+   "id": "BAT-01",
+   "nombre": "Batería Panasonic DMW-BLK22",
+   "categoria": "Cámara y óptica",
+   "cantidad": 3,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 60,
+    "independiente": 50,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 96,
+    "independiente": 144,
+    "comercial": 240
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/BAT-01.jpg"
+  },
+  {
+   "id": "BAT-02",
+   "nombre": "Adaptador D-Tap → BLK22",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 64,
+    "independiente": 96,
+    "comercial": 160
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/BAT-02.jpg"
+  },
+  {
+   "id": "BAT-03",
+   "nombre": "Cargador de baterías BLK22",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 50,
+    "independiente": 40,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 80,
+    "independiente": 120,
+    "comercial": 200
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/BAT-03.jpg"
+  },
+  {
+   "id": "BAT-04",
+   "nombre": "Batería Panasonic DMW-BLF19",
+   "categoria": "Energía",
+   "cantidad": 3,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 50,
+    "independiente": 40,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 72,
+    "independiente": 108,
+    "comercial": 180
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/BAT-04.jpg"
+  },
+  {
+   "id": "BAT-05",
+   "nombre": "Cargador doble BLF19",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/BAT-05.jpg"
+  },
+  {
+   "id": "BAT-06",
+   "nombre": "Dummy battery GH5 para V-mount",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 56,
+    "independiente": 84,
+    "comercial": 140
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/BAT-06.jpg"
+  },
+  {
+   "id": "CAM-01",
+   "nombre": "Cuerpo Panasonic Lumix GH6",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 1600,
+    "independiente": 1200,
+    "estudiante": 880
+   },
+   "deposito_base": {
+    "estudiante": 2400,
+    "independiente": 3600,
+    "comercial": 6000
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/CAM-01.jpg"
+  },
+  {
+   "id": "CAM-02",
+   "nombre": "Cuerpo Panasonic Lumix GH5",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 800,
+    "independiente": 600,
+    "estudiante": 440
+   },
+   "deposito_base": {
+    "estudiante": 800,
+    "independiente": 1200,
+    "comercial": 2000
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/CAM-02.jpg"
+  },
+  {
+   "id": "CAM-03",
+   "nombre": "Rig SmallRig cage para GH6",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 150,
+    "independiente": 110,
+    "estudiante": 80
+   },
+   "deposito_base": {
+    "estudiante": 200,
+    "independiente": 300,
+    "comercial": 500
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/CAM-03.jpg"
+  },
+  {
+   "id": "CAM-04",
+   "nombre": "Rig SmallRig cage para GH5",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 90,
+    "independiente": 70,
+    "estudiante": 50
+   },
+   "deposito_base": {
+    "estudiante": 144,
+    "independiente": 216,
+    "comercial": 360
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/CAM-04.jpg"
+  },
+  {
+   "id": "ENE-01",
+   "nombre": "Batería V-mount 99 Wh",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 200,
+    "independiente": 150,
+    "estudiante": 110
+   },
+   "deposito_base": {
+    "estudiante": 200,
+    "independiente": 300,
+    "comercial": 500
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/ENE-01.jpg"
+  },
+  {
+   "id": "ENE-02",
+   "nombre": "Cargador V-mount",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 64,
+    "independiente": 96,
+    "comercial": 160
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/ENE-02.jpg"
+  },
+  {
+   "id": "ENE-03",
+   "nombre": "Extensión semirudo 15 m",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 50,
+    "independiente": 40,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 48,
+    "independiente": 72,
+    "comercial": 120
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/ENE-03.jpg"
+  },
+  {
+   "id": "ENE-04",
+   "nombre": "Extensión naranja 10 m",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 32,
+    "independiente": 48,
+    "comercial": 80
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/ENE-04.jpg"
+  },
+  {
+   "id": "ENE-05",
+   "nombre": "Regleta 6 tomas, cable 7.6 m (uso rudo)",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 60,
+    "independiente": 50,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 45,
+    "independiente": 67,
+    "comercial": 112
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/ENE-05.jpg"
+  },
+  {
+   "id": "ENE-06",
+   "nombre": "Regleta metálica 10 tomas",
+   "categoria": "Energía",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 43,
+    "independiente": 65,
+    "comercial": 108
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/ENE-06.jpg"
+  },
+  {
+   "id": "FIL-01",
+   "nombre": "Filtro ND variable 77 mm",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 100,
+    "independiente": 80,
+    "estudiante": 60
+   },
+   "deposito_base": {
+    "estudiante": 120,
+    "independiente": 180,
+    "comercial": 300
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/FIL-01.jpg"
+  },
+  {
+   "id": "FIL-02",
+   "nombre": "Filtro ND variable 55 mm",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 80,
+    "independiente": 60,
+    "estudiante": 40
+   },
+   "deposito_base": {
+    "estudiante": 80,
+    "independiente": 120,
+    "comercial": 200
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/FIL-02.jpg"
+  },
+  {
+   "id": "FIL-03",
+   "nombre": "Anillos step-up / step-down",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 20,
+    "independiente": 20,
+    "estudiante": 10
+   },
+   "deposito_base": {
+    "estudiante": 32,
+    "independiente": 48,
+    "comercial": 80
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/FIL-03.jpg"
+  },
+  {
+   "id": "GRP-01",
+   "nombre": "C-stand 2.1 m con brazo y gobo",
+   "categoria": "Iluminación y grip",
+   "cantidad": 2,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 100,
+    "independiente": 80,
+    "estudiante": 60
+   },
+   "deposito_base": {
+    "estudiante": 144,
+    "independiente": 216,
+    "comercial": 360
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-01.jpg"
+  },
+  {
+   "id": "GRP-02",
+   "nombre": "Baby stand de acero",
+   "categoria": "Iluminación y grip",
+   "cantidad": 3,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 60,
+    "independiente": 50,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 56,
+    "independiente": 84,
+    "comercial": 140
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-02.jpg"
+  },
+  {
+   "id": "GRP-03",
+   "nombre": "Baby stand",
+   "categoria": "Iluminación y grip",
+   "cantidad": 2,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 50,
+    "independiente": 40,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-03.jpg"
+  },
+  {
+   "id": "GRP-04",
+   "nombre": "Costales de arena",
+   "categoria": "Iluminación y grip",
+   "cantidad": 8,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 8,
+    "independiente": 12,
+    "comercial": 20
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-04.jpg"
+  },
+  {
+   "id": "GRP-05",
+   "nombre": "Clamps metálicas (super clamp / A-clamp)",
+   "categoria": "Iluminación y grip",
+   "cantidad": 8,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 20,
+    "independiente": 30,
+    "comercial": 50
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-05.jpg"
+  },
+  {
+   "id": "GRP-06",
+   "nombre": "Clamps de plástico",
+   "categoria": "Iluminación y grip",
+   "cantidad": 8,
+   "estado": "Tengo",
+   "se_renta": "no",
+   "tarifa_dia": {
+    "comercial": 0,
+    "independiente": 0,
+    "estudiante": 0
+   },
+   "deposito_base": {
+    "estudiante": 0,
+    "independiente": 0,
+    "comercial": 0
+   },
+   "nota_publica": null,
+   "imagen": null
+  },
+  {
+   "id": "GRP-07",
+   "nombre": "Reflector 5 en 1 (pastilla)",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 100,
+    "independiente": 80,
+    "estudiante": 60
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-07.jpg"
+  },
+  {
+   "id": "GRP-08",
+   "nombre": "Bandera negra / tela negra",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 48,
+    "independiente": 72,
+    "comercial": 120
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-08.jpg"
+  },
+  {
+   "id": "GRP-09",
+   "nombre": "Marco de difusión",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 100,
+    "independiente": 80,
+    "estudiante": 60
+   },
+   "deposito_base": {
+    "estudiante": 120,
+    "independiente": 180,
+    "comercial": 300
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-09.jpg"
+  },
+  {
+   "id": "GRP-10",
+   "nombre": "Cinta gaffer",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 10,
+    "independiente": 10,
+    "estudiante": 10
+   },
+   "deposito_base": {
+    "estudiante": 12,
+    "independiente": 18,
+    "comercial": 30
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/GRP-10.jpg"
+  },
+  {
+   "id": "LEN-02",
+   "nombre": "Lente Rokinon 35 mm",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 400,
+    "independiente": 300,
+    "estudiante": 220
+   },
+   "deposito_base": {
+    "estudiante": 320,
+    "independiente": 480,
+    "comercial": 800
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-02.jpg"
+  },
+  {
+   "id": "LEN-06",
+   "nombre": "Lente Canon FD 28 mm",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 200,
+    "independiente": 150,
+    "estudiante": 110
+   },
+   "deposito_base": {
+    "estudiante": 160,
+    "independiente": 240,
+    "comercial": 400
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-06.jpg"
+  },
+  {
+   "id": "LEN-07",
+   "nombre": "Lente Canon FD 50 mm",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 250,
+    "independiente": 190,
+    "estudiante": 140
+   },
+   "deposito_base": {
+    "estudiante": 240,
+    "independiente": 360,
+    "comercial": 600
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-07.jpg"
+  },
+  {
+   "id": "LEN-08",
+   "nombre": "Adaptador Canon FD → M4/3",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-08.jpg"
+  },
+  {
+   "id": "LEN-09",
+   "nombre": "Speedbooster Canon FD → M4/3 (0.71x)",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 250,
+    "independiente": 190,
+    "estudiante": 140
+   },
+   "deposito_base": {
+    "estudiante": 280,
+    "independiente": 420,
+    "comercial": 700
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-09.jpg"
+  },
+  {
+   "id": "LEN-10",
+   "nombre": "Lente Sigma 16 mm f/1.4 (m4/3)",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 400,
+    "independiente": 300,
+    "estudiante": 220
+   },
+   "deposito_base": {
+    "estudiante": 520,
+    "independiente": 780,
+    "comercial": 1300
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-10.jpg"
+  },
+  {
+   "id": "LEN-11",
+   "nombre": "Lente Sigma 56 mm f/1.4 (m4/3)",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 400,
+    "independiente": 300,
+    "estudiante": 220
+   },
+   "deposito_base": {
+    "estudiante": 520,
+    "independiente": 780,
+    "comercial": 1300
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-11.jpg"
+  },
+  {
+   "id": "LEN-12",
+   "nombre": "Lente Laowa 7.5 mm f/2 (m4/3, manual)",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 350,
+    "independiente": 260,
+    "estudiante": 190
+   },
+   "deposito_base": {
+    "estudiante": 480,
+    "independiente": 720,
+    "comercial": 1200
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LEN-12.jpg"
+  },
+  {
+   "id": "LUZ-01",
+   "nombre": "Luz COB Ulanzi 200 W",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 500,
+    "independiente": 380,
+    "estudiante": 280
+   },
+   "deposito_base": {
+    "estudiante": 256,
+    "independiente": 384,
+    "comercial": 640
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LUZ-01.jpg"
+  },
+  {
+   "id": "LUZ-02",
+   "nombre": "Luz COB Colbor CL60",
+   "categoria": "Iluminación y grip",
+   "cantidad": 2,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 360,
+    "independiente": 270,
+    "estudiante": 200
+   },
+   "deposito_base": {
+    "estudiante": 200,
+    "independiente": 300,
+    "comercial": 500
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LUZ-02.jpg"
+  },
+  {
+   "id": "LUZ-03",
+   "nombre": "Softbox 90 cm (Bowens)",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 200,
+    "independiente": 150,
+    "estudiante": 110
+   },
+   "deposito_base": {
+    "estudiante": 64,
+    "independiente": 96,
+    "comercial": 160
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LUZ-03.jpg"
+  },
+  {
+   "id": "LUZ-04",
+   "nombre": "Snoot",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 100,
+    "independiente": 80,
+    "estudiante": 60
+   },
+   "deposito_base": {
+    "estudiante": 40,
+    "independiente": 60,
+    "comercial": 100
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LUZ-04.jpg"
+  },
+  {
+   "id": "LUZ-05",
+   "nombre": "Reflector estándar (Bowens)",
+   "categoria": "Iluminación y grip",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 80,
+    "independiente": 60,
+    "estudiante": 40
+   },
+   "deposito_base": {
+    "estudiante": 32,
+    "independiente": 48,
+    "comercial": 80
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/LUZ-05.jpg"
+  },
+  {
+   "id": "MEM-01",
+   "nombre": "Tarjeta CFexpress Tipo B 512 GB",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 150,
+    "independiente": 110,
+    "estudiante": 80
+   },
+   "deposito_base": {
+    "estudiante": 560,
+    "independiente": 840,
+    "comercial": 1400
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MEM-01.jpg"
+  },
+  {
+   "id": "MEM-02",
+   "nombre": "Tarjeta CFexpress Tipo B (2ª)",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 150,
+    "independiente": 110,
+    "estudiante": 80
+   },
+   "deposito_base": {
+    "estudiante": 560,
+    "independiente": 840,
+    "comercial": 1400
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MEM-02.jpg"
+  },
+  {
+   "id": "MEM-03",
+   "nombre": "Lector de tarjetas CFexpress B",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 56,
+    "independiente": 84,
+    "comercial": 140
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MEM-03.jpg"
+  },
+  {
+   "id": "MEM-04",
+   "nombre": "Tarjeta SD V60 128 GB",
+   "categoria": "Memoria",
+   "cantidad": 2,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 132,
+    "independiente": 198,
+    "comercial": 330
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MEM-04.jpg"
+  },
+  {
+   "id": "MON-01",
+   "nombre": "Monitor Portkeys PT6",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 200,
+    "independiente": 150,
+    "estudiante": 110
+   },
+   "deposito_base": {
+    "estudiante": 360,
+    "independiente": 540,
+    "comercial": 900
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MON-01.jpg"
+  },
+  {
+   "id": "MON-02",
+   "nombre": "Cable HDMI, parasol y conector a zapata fría",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 30,
+    "independiente": 20,
+    "estudiante": 20
+   },
+   "deposito_base": {
+    "estudiante": 48,
+    "independiente": 72,
+    "comercial": 120
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MON-02.jpg"
+  },
+  {
+   "id": "MON-03",
+   "nombre": "Baterías NP-F + cargador para el PT6",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 50,
+    "independiente": 40,
+    "estudiante": 30
+   },
+   "deposito_base": {
+    "estudiante": 72,
+    "independiente": 108,
+    "comercial": 180
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/MON-03.jpg"
+  },
+  {
+   "id": "TRA-01",
+   "nombre": "Estuche rígido de cámara",
+   "categoria": "Transporte y consumibles",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "no",
+   "tarifa_dia": {
+    "comercial": 0,
+    "independiente": 0,
+    "estudiante": 0
+   },
+   "deposito_base": {
+    "estudiante": 0,
+    "independiente": 0,
+    "comercial": 0
+   },
+   "nota_publica": null,
+   "imagen": null
+  },
+  {
+   "id": "TRA-02",
+   "nombre": "Estuche rígido de sonido",
+   "categoria": "Transporte y consumibles",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "no",
+   "tarifa_dia": {
+    "comercial": 0,
+    "independiente": 0,
+    "estudiante": 0
+   },
+   "deposito_base": {
+    "estudiante": 0,
+    "independiente": 0,
+    "comercial": 0
+   },
+   "nota_publica": null,
+   "imagen": null
+  },
+  {
+   "id": "TRA-03",
+   "nombre": "Funda larga para C-stands (Yorepek)",
+   "categoria": "Transporte y consumibles",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "no",
+   "tarifa_dia": {
+    "comercial": 0,
+    "independiente": 0,
+    "estudiante": 0
+   },
+   "deposito_base": {
+    "estudiante": 0,
+    "independiente": 0,
+    "comercial": 0
+   },
+   "nota_publica": null,
+   "imagen": null
+  },
+  {
+   "id": "TRA-04",
+   "nombre": "Funda corta para baby stands y trípode",
+   "categoria": "Transporte y consumibles",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "no",
+   "tarifa_dia": {
+    "comercial": 0,
+    "independiente": 0,
+    "estudiante": 0
+   },
+   "deposito_base": {
+    "estudiante": 0,
+    "independiente": 0,
+    "comercial": 0
+   },
+   "nota_publica": null,
+   "imagen": null
+  },
+  {
+   "id": "TRA-05",
+   "nombre": "Estuche para luces (Ulanzi y CL60)",
+   "categoria": "Transporte y consumibles",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "no",
+   "tarifa_dia": {
+    "comercial": 0,
+    "independiente": 0,
+    "estudiante": 0
+   },
+   "deposito_base": {
+    "estudiante": 0,
+    "independiente": 0,
+    "comercial": 0
+   },
+   "nota_publica": null,
+   "imagen": null
+  },
+  {
+   "id": "TRA-06",
+   "nombre": "Kit de limpieza (soplador, paño, brocha)",
+   "categoria": "Transporte y consumibles",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "solo_en_kit",
+   "tarifa_dia": {
+    "comercial": 20,
+    "independiente": 20,
+    "estudiante": 10
+   },
+   "deposito_base": {
+    "estudiante": 24,
+    "independiente": 36,
+    "comercial": 60
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/TRA-06.jpg"
+  },
+  {
+   "id": "TRI-01",
+   "nombre": "Trípode Manfrotto 546GB",
+   "categoria": "Cámara y óptica",
+   "cantidad": 1,
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "tarifa_dia": {
+    "comercial": 350,
+    "independiente": 260,
+    "estudiante": 190
+   },
+   "deposito_base": {
+    "estudiante": 960,
+    "independiente": 1440,
+    "comercial": 2400
+   },
+   "nota_publica": null,
+   "imagen": "/img/renta/TRI-01.jpg"
+  },
+  {
+   "id": "AUD-12",
+   "nombre": "Grabadora Zoom H5studio",
+   "categoria": "Audio",
+   "cantidad": 1,
+   "tarifa_dia": {
+    "comercial": 400,
+    "independiente": 300,
+    "estudiante": 220
+   },
+   "deposito_base": {
+    "estudiante": 800,
+    "independiente": 1200,
+    "comercial": 2000
+   },
+   "imagen": "/img/renta/AUD-12.jpg",
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "nota_publica": null
+  },
+  {
+   "id": "GRP-11",
+   "nombre": "Flag / scrim Godox 45×60 cm",
+   "categoria": "Iluminación y grip",
+   "cantidad": 2,
+   "tarifa_dia": {
+    "comercial": 40,
+    "independiente": 30,
+    "estudiante": 25
+   },
+   "deposito_base": {
+    "estudiante": 60,
+    "independiente": 90,
+    "comercial": 150
+   },
+   "imagen": "/img/renta/GRP-11.jpg",
+   "estado": "Tengo",
+   "se_renta": "suelto",
+   "nota_publica": null
+  }
+ ],
+ "uso_por_nivel": {
+  "estudiante": "Cine escolar o de formación",
+  "independiente": "Cine propio sin financiamiento comercial",
+  "comercial": "Cine, publicidad y contenido corporativo con financiamiento comercial. Eventos en vivo: por definir."
+ },
+ "notas_v4": [
+  "Se quitan Rokinon 24 y 85 y los Sirui; queda solo el Rokinon 35 mm.",
+  "CAM-02 ahora es la GH5.",
+  "Nuevos lentes (LEN-10, LEN-11, LEN-12) con tarifa por confirmar.",
+  "Todo el equipo está disponible.",
+  "K12 y K13 se recalcularon sin los lentes retirados, con la misma regla (90 % de la suma comercial, redondeo a $10).",
+  "Se agregan K02, K03, K14 y K15 (GH5 y lentes Micro 4/3) y los kits vintage K16 y K17.",
+  "Tarifas de LEN-10, LEN-11, LEN-12 y CAM-02 tomadas del inventario v4.",
+  "Semanas adicionales ×3.75 (propuesta a validar)."
+ ]
+}
