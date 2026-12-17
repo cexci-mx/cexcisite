@@ -47,10 +47,28 @@
     <div class="inner">
       <span class="tag">Diplomado Mirar, escuchar, documentar</span>
       <h1 class="mega">Recibimos tu postulación</h1>
-      <p class="lede">En 48 horas hábiles te escribimos con el enlace para agendar tu entrevista por Zoom.</p>
-      <div class="actions"><a class="btn" href="talleres/index.html">Ver los talleres de entrada</a><a class="btn ghost" href="index.html">Volver al inicio</a></div>
+      <p class="lede">Gracias por postularte. Ahora agenda tu entrevista aquí abajo.</p>
     </div>
   </section>
+  <section class="band on-papel" aria-label="Agenda tu entrevista">
+    <div class="inner">
+      <h2 class="mega" style="font-size:clamp(2.2rem,6vw,5rem);margin-bottom:12px">Agenda tu entrevista</h2>
+      <p class="lede" style="margin-bottom:clamp(20px,3vw,32px)">Elige el día y la hora que te acomoden. Son 20 minutos por Zoom y el enlace te llega por correo.</p>
+      <div id="agenda" class="calendly-inline-widget" style="min-width:320px;height:760px"></div>
+      <p class="small" style="margin-top:16px">¿No ves horarios que te funcionen? <a class="link" href="https://wa.me/524425057004?text=Hola%2C%20ya%20envi%C3%A9%20mi%20postulaci%C3%B3n%20al%20diplomado%20y%20no%20encuentro%20un%20horario%20para%20la%20entrevista.%0AOrigen%3A%20sitio%2C%20gracias%20diplomado">Escríbenos por WhatsApp</a>.</p>
+      <div class="actions" style="margin-top:24px"><a class="btn ghost" href="talleres/index.html">Ver los talleres de entrada</a></div>
+    </div>
+  </section>
+  <script>
+  {
+    var base = 'https://calendly.com/mferman-arteterapiaqueretaro/30min?hide_gdpr_banner=1&primary_color=0a0a0a';
+    var n = '', c = '';
+    try { n = sessionStorage.getItem('cexci_nombre') || ''; c = sessionStorage.getItem('cexci_correo') || ''; } catch (e) {}
+    var url = base + (n ? '&name=' + encodeURIComponent(n) : '') + (c ? '&email=' + encodeURIComponent(c) : '');
+    document.getElementById('agenda').setAttribute('data-url', url);
+  }
+  </script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </main>
 
 <footer class="band on-tinta">

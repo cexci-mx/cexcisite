@@ -97,8 +97,8 @@
       <div>
         <div class="block"><h2>Para quién es</h2><p>Para personas que quieren hacer cine documental, tengan o no experiencia: cineastas en formación, fotógrafos, periodistas, docentes, artistas y curiosos con una historia que contar.</p></div>
         <div class="block"><h2>Cómo se ingresa</h2>
-          <ol class="steps"><li><span>Llena el formulario de postulación.</span></li><li><span>Agendamos una entrevista de 15 a 20 minutos por Zoom.</span></li><li><span>Si hay lugar en el grupo, apartas tu cupo.</span></li></ol></div>
-        <div class="block"><h2>Quién coordina</h2><div class="facilita"><b>Melnyk Ferman Gutiérrez</b><p>Cineasta egresado de la Escuela Veracruzana de Cine. Productor y cinefotógrafo del documental <i>Tochan</i> y director de <i>Buscando a Noriega</i> (Querétaro, 2025); jurado de la sección Mezcal del FICG. Fundador de CEXCI y de Arteterapia Querétaro.</p></div></div>
+          <ol class="steps"><li><span>Llena el formulario de postulación.</span></li><li><span>Al enviarlo, agendas tú mismo una entrevista de 20 minutos por Zoom.</span></li><li><span>Si hay lugar en el grupo, apartas tu cupo.</span></li></ol></div>
+        <div class="block"><h2>Quién coordina</h2><div class="facilita"><b>Melnyk Ferman Gutiérrez</b><p>Cineasta, cinefotógrafo y facilitador de artes expresivas, egresado de la Escuela Veracruzana de Cine Luis Buñuel. Dirigió el documental <a class="link" href="/ver-noriega.html"><i>Buscando a Noriega</i></a> (Querétaro, 2025) y fue productor y cinefotógrafo de <a class="link" href="/ver-tochan.html"><i>Tochan</i></a>. Ha sido jurado de la sección Mezcal del Festival Internacional de Cine en Guadalajara (FICG).</p><p>Fundó CEXCI y Arteterapia Querétaro, donde une la formación cinematográfica con la creación desde la propia historia, y desarrolla una metodología de apreciación cinematográfica para estudiantes de secundaria.</p></div></div>
       </div>
       <div class="block"><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Necesito experiencia previa?</summary><p>No. Sí necesitas tener ganas de filmar y un tema o lugar que te interese.</p></details><details><summary>¿Qué equipo necesito?</summary><p>Un celular con cámara, una computadora con internet y audífonos. Si tienes cámara o micrófono, puedes usarlos.</p></details><details><summary>¿Cuánto tiempo me toma fuera de clase?</summary><p>Entre 3 y 5 horas por semana: una exploración cada mes, una lectura breve y dos o tres películas al mes; lo demás es opcional.</p></details><details><summary>¿Y si falto a una sesión?</summary><p>Todas las sesiones se graban y puedes verlas después; se pide asistir al menos al 80% de las sesiones en vivo.</p></details><details><summary>¿Tiene validez oficial?</summary><p>No. Recibes una constancia de asistencia y, al entregar tu documental, un diploma de CEXCI con folio, que respalda tu trabajo y tu portafolio.</p></details><details><summary>¿Qué pasa si no se junta el grupo?</summary><p>El diplomado se pospone y se te reembolsa el apartado completo.</p></details><details><summary>¿Tengo que hacer algo antes de empezar?</summary><p>Sí: una primera exploración sobre un lugar sin voz, que se te explica cuando apartas tu cupo.</p></details><details><summary>¿Cuánto tiempo tengo para entregar mi documental?</summary><p>Hasta el 11 de diciembre de 2027, dos meses y medio después de la última clase.</p></details></div>
         <p style="margin-top:20px">¿Otra duda? <a class="link" href="https://wa.me/524425057004?text=Hola%2C%20tengo%20una%20duda%20sobre%20el%20diplomado%20Mirar%2C%20escuchar%2C%20documentar.%0AOrigen%3A%20sitio%2C%20diplomado">Escríbenos por WhatsApp</a></p></div>
@@ -108,7 +108,7 @@
   <section id="postular" class="band on-papel" style="border-top:2px solid var(--line)">
     <div class="inner">
       <h2 class="mega" style="font-size:clamp(2.4rem,7vw,6.4rem);margin-bottom:12px">Postúlate</h2>
-      <p class="lede" style="margin-bottom:clamp(24px,4vw,40px)">Te respondemos en 48 horas hábiles con el enlace para agendar tu entrevista.</p>
+      <p class="lede" style="margin-bottom:clamp(24px,4vw,40px)">Al enviar tu postulación, en la siguiente pantalla eliges el horario de tu entrevista por Zoom.</p>
       <form class="form" name="postulacion-diplomado" method="POST" action="/gracias-diplomado" data-netlify="true" netlify-honeypot="empresa">
         <input type="hidden" name="form-name" value="postulacion-diplomado">
         <p class="hp"><label>No llenes este campo <input name="empresa"></label></p>
@@ -140,6 +140,14 @@
         <label class="check"><input type="checkbox" name="datos" value="sí" required>Acepto que CEXCI use mis datos solo para dar seguimiento a mi postulación.</label>
         <button class="btn" type="submit">Enviar postulación</button>
       </form>
+      <script>
+      {
+        var f = document.querySelector('form[name="postulacion-diplomado"]');
+        if (f) f.addEventListener('submit', function () {
+          try { sessionStorage.setItem('cexci_nombre', f.nombre.value); sessionStorage.setItem('cexci_correo', f.correo.value); } catch (e) {}
+        });
+      }
+      </script>
     </div>
   </section>
 </main>
