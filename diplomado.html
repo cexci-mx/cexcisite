@@ -101,7 +101,7 @@
       <div class="block" style="display:grid;gap:16px">
         <p>Dos becas completas (100%), tres del 50% y cuatro del 25%. Damos prioridad a proyectos ligados al propio territorio o comunidad de quien postula.</p>
         <dl class="big-facts"><div><dt>Solicitud</dt><dd>Desde hoy y hasta el 31 de enero de 2027</dd></div><div><dt>Resultados</dt><dd>12 de febrero de 2027</dd></div></dl>
-        <p><b>Qué te pedimos:</b> tu postulación al diplomado; una carta breve de motivos; contarnos tu situación económica; cómo se liga tu proyecto a tu territorio o comunidad, y tu compromiso de terminar tu documental.</p>
+        <p><b>Qué te pedimos:</b> tu postulación al diplomado; una carta breve de motivos o, si lo prefieres, un video de hasta 2 minutos; contarnos tu situación económica; cómo se liga tu proyecto a tu territorio o comunidad, y tu compromiso de terminar tu documental.</p>
         <p class="small">Si no obtienes beca, todavía alcanzas el precio de pronto pago, que vale hasta el 15 de febrero.</p>
         <div class="actions"><a class="btn" href="#postular">Postularme y solicitar beca</a></div>
       </div>
@@ -152,7 +152,8 @@
         <label>¿Quieres solicitar beca?
           <select name="beca" id="beca-sel" required><option value="">Elige una opción</option><option>No</option><option>Sí, beca completa (100%)</option><option>Sí, beca parcial (50%)</option><option>Sí, beca parcial (25%)</option><option>Sí, la que sea posible</option></select></label>
         <div id="beca-campos" hidden style="display:grid;gap:16px">
-          <label>Carta breve de motivos: ¿por qué solicitas la beca?<textarea name="beca_motivos" maxlength="1500"></textarea></label>
+          <label>Carta breve de motivos: ¿por qué solicitas la beca?<textarea name="beca_motivos" id="beca-motivos" maxlength="1500"></textarea></label>
+          <label>O, si lo prefieres, el enlace a un video de hasta 2 minutos en el que nos lo cuentes <span class="opt">(Google Drive o YouTube oculto)</span><input type="url" name="beca_video" id="beca-video" placeholder="https://"></label>
           <label>Cuéntanos tu situación económica<textarea name="beca_situacion" maxlength="1000"></textarea></label>
           <label>¿Cómo se liga tu proyecto a tu territorio o comunidad?<textarea name="beca_territorio" maxlength="1000"></textarea></label>
           <label class="check"><input type="checkbox" name="beca_compromiso" value="sí">Me comprometo a terminar y entregar mi documental si recibo la beca.</label>
@@ -173,7 +174,11 @@
           var si = bs.value.indexOf('Sí') === 0; bc.hidden = !si;
           bc.querySelectorAll('textarea').forEach(function (t) { t.required = si; });
           bc.querySelector('input[type=checkbox]').required = si;
+          ajustaMotivos();
         });
+        var bm = document.getElementById('beca-motivos'), bv = document.getElementById('beca-video');
+        function ajustaMotivos() { if (bm && bv && bs) bm.required = bs.value.indexOf('Sí') === 0 && !bv.value.trim(); }
+        if (bv) bv.addEventListener('input', ajustaMotivos);
         var f = document.querySelector('form[name="postulacion-diplomado"]');
         if (f) f.addEventListener('submit', function () {
           try { sessionStorage.setItem('cexci_nombre', f.nombre.value); sessionStorage.setItem('cexci_correo', f.correo.value); } catch (e) {}
