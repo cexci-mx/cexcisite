@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aula CEXCI | Mirar, escuchar, documentar</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/cexci.css">
+<style>
+  [hidden]{display:none!important}
+  .aula-top .who{font-size:.8rem;font-weight:600;display:flex;gap:12px;align-items:center}
+  .aula-top .who button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+  .puerta{min-height:calc(100vh - 64px);display:grid;place-items:center}
+  .tarjeta-acceso{width:100%;max-width:420px;display:grid;gap:18px}
+  .tarjeta-acceso .xl{font-size:clamp(2.4rem,6vw,4rem)}
+  form.f{display:grid;gap:14px}
+  .f label{font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .f input,.f select,.f textarea{width:100%;font:inherit;font-weight:400;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--fg)}
+  .on-tinta .f input,.on-tinta .f select,.on-tinta .f textarea{background:rgba(246,245,240,.06)}
+  .f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--menta);outline-offset:1px}
+  .f button{justify-self:start;border:0;cursor:pointer;font-family:inherit}
+  .aviso{font-size:.9rem;padding:10px 14px;border-radius:10px;background:rgba(105,255,190,.16)}
+  .aviso.err{background:rgba(255,90,90,.18)}
+  .pestanas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,4vw,44px)}
+  .pestanas button{font:inherit;font-weight:600;font-size:.85rem;border:0;cursor:pointer;padding:.6em 1.2em;border-radius:999px;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+  .pestanas button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+  .modulos{display:grid;gap:14px}
+  .modulo{border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+  .modulo summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .modulo summary::-webkit-details-marker{display:none}
+  .modulo summary b{font-size:var(--l);font-weight:700;letter-spacing:-.02em}
+  .modulo summary span{font-size:.8rem;color:var(--dim);white-space:nowrap}
+  .modulo[open] summary{margin-bottom:18px}
+  .pelis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+  .peli{display:grid;gap:8px}
+  .peli .marco{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+  .peli iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .peli h4{margin:0;font-size:1.05rem;font-weight:700}
+  .peli p{font-size:.88rem;color:var(--dim)}
+  .subir{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:grid;gap:12px}
+  .lista{display:grid;gap:8px;margin-top:8px}
+  .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(10,10,10,.05)}
+  .on-tinta .fila{background:rgba(246,245,240,.07)}
+  .fila .q{display:grid;gap:2px;min-width:0}
+  .fila .q b{font-weight:600;overflow-wrap:anywhere}
+  .fila .q span{font-size:.8rem;color:var(--dim)}
+  .fila .acc{display:flex;gap:10px;flex-wrap:wrap}
+  .mini{font:inherit;font-size:.78rem;font-weight:600;border:0;cursor:pointer;padding:.45em 1em;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none}
+  .mini.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+  .temporal{font-family:ui-monospace,Menlo,monospace;font-size:1.1rem;font-weight:600;background:var(--menta);color:var(--tinta);padding:4px 10px;border-radius:8px;user-select:all}
+  table.t2{width:100%;border-collapse:collapse;font-size:.9rem}
+  .t2 th,.t2 td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .t2 th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+  .vacío{color:var(--dim);font-size:.92rem}
+</style>
+</head>
+<body class="on-papel">
+
+<header class="top aula-top">
+  <a class="brand" href="/" aria-label="CEXCI, inicio"><span class="logo">ce<i>x</i>ci</span><span>Aula</span></a>
+  <div class="who" id="quien" hidden><span id="quien-nombre"></span><button id="btn-salir" type="button">Salir</button></div>
+</header>
+
+<!-- ENTRAR -->
+<main id="v-entrar" class="band on-tinta puerta" hidden>
+  <div class="tarjeta-acceso">
+    <span class="tag">Mirar, escuchar, documentar</span>
+    <h1 class="xl">Aula CEXCI</h1>
+    <p class="small">Espacio exclusivo para participantes del diplomado. El acceso lo da CEXCI; no hay registro abierto.</p>
+    <form class="f" id="f-entrar">
+      <div><label for="e-correo">Correo</label><input id="e-correo" type="email" autocomplete="username" required></div>
+      <div><label for="e-pass">Contraseña</label><input id="e-pass" type="password" autocomplete="current-password" required></div>
+      <p class="aviso err" id="e-error" hidden></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p class="small">¿Olvidaste tu contraseña? Escríbenos a cexci.qro@gmail.com o por WhatsApp al +52 442 505 7004 y te damos una nueva.</p>
+    <p class="small">Tu cuenta solo puede estar abierta en un dispositivo a la vez. Si entras desde otro, la sesión anterior se cierra.</p>
+  </div>
+</main>
+
+<!-- CAMBIAR CONTRASEÑA -->
+<main id="v-cambiar" class="band on-tinta puerta" hidden>
+  <div class="tarjeta-acceso">
+    <span class="tag">Primer acceso</span>
+    <h1 class="xl">Elige tu contraseña</h1>
+    <p class="small">Cambia la contraseña temporal que te dio CEXCI por una tuya, de al menos 8 caracteres.</p>
+    <form class="f" id="f-cambiar">
+      <div><label for="c-actual">Contraseña temporal</label><input id="c-actual" type="password" autocomplete="current-password" required></div>
+      <div><label for="c-nueva">Contraseña nueva</label><input id="c-nueva" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div><label for="c-nueva2">Confírmala</label><input id="c-nueva2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <p class="aviso err" id="c-error" hidden></p>
+      <button class="btn" type="submit">Guardar y entrar</button>
+    </form>
+  </div>
+</main>
+
+<!-- AULA -->
+<div id="v-aula" hidden>
+  <section class="band on-tinta" style="padding-block:clamp(40px,6vw,80px)">
+    <div class="inner" style="display:grid;gap:18px">
+      <span class="tag">Mirar, escuchar, documentar · 2027</span>
+      <h1 class="xl" id="saludo">Hola</h1>
+      <p class="lede" style="max-width:40ch">Aquí encuentras las películas de cada módulo y subes tus avances. Todo queda en un solo lugar.</p>
+    </div>
+  </section>
+  <section class="band on-papel" style="padding-top:clamp(28px,4vw,56px)">
+    <div class="inner">
+      <div class="pestanas" role="tablist">
+        <button role="tab" data-p="p-modulos" aria-selected="true">Módulos</button>
+        <button role="tab" data-p="p-mis">Mis avances</button>
+        <button role="tab" data-p="p-cuenta">Mi cuenta</button>
+        <button role="tab" data-p="p-admin" id="tab-admin" hidden>Administración</button>
+      </div>
+
+      <div id="p-modulos" class="modulos"></div>
+
+      <div id="p-mis" hidden>
+        <h2 class="sub" style="font-size:var(--l);font-weight:700;margin-bottom:12px">Todo lo que has subido</h2>
+        <div id="mis-lista" class="lista"></div>
+      </div>
+
+      <div id="p-cuenta" hidden>
+        <div class="grid2">
+          <form class="f" id="f-cuenta">
+            <h2 style="font-size:var(--l);font-weight:700">Cambiar contraseña</h2>
+            <div><label for="k-actual">Contraseña actual</label><input id="k-actual" type="password" autocomplete="current-password" required></div>
+            <div><label for="k-nueva">Contraseña nueva</label><input id="k-nueva" type="password" autocomplete="new-password" minlength="8" required></div>
+            <p class="aviso" id="k-msg" hidden></p>
+            <button class="btn" type="submit">Guardar</button>
+          </form>
+          <div style="display:grid;gap:10px">
+            <h2 style="font-size:var(--l);font-weight:700">Tu acceso</h2>
+            <p>Tu cuenta solo puede estar abierta en un dispositivo a la vez. Si entras desde otro, la sesión anterior se cierra.</p>
+            <p class="small">¿Algo no funciona? Escríbenos a cexci.qro@gmail.com.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-admin" hidden>
+        <div class="grid2">
+          <form class="f" id="f-persona">
+            <h2 style="font-size:var(--l);font-weight:700">Dar acceso</h2>
+            <div><label for="a-nombre">Nombre</label><input id="a-nombre" required></div>
+            <div><label for="a-correo">Correo (cualquier correo)</label><input id="a-correo" type="email" required></div>
+            <div><label for="a-rol">Rol</label><select id="a-rol"><option value="estudiante">Estudiante</option><option value="admin">Administración</option></select></div>
+            <p class="aviso" id="a-msg" hidden></p>
+            <button class="btn" type="submit">Crear acceso</button>
+          </form>
+          <form class="f" id="f-corpus">
+            <h2 style="font-size:var(--l);font-weight:700">Sumar película al corpus</h2>
+            <div><label for="p-modulo">Módulo</label><select id="p-modulo"></select></div>
+            <div><label for="p-titulo">Título</label><input id="p-titulo" required></div>
+            <div><label for="p-dir">Dirección</label><input id="p-dir"></div>
+            <div><label for="p-lib">Librería de Bunny</label><input id="p-lib" inputmode="numeric" placeholder="768691" required></div>
+            <div><label for="p-vid">ID del video</label><input id="p-vid" placeholder="aab82288-a3e8-…" required></div>
+            <div><label for="p-nota">Nota para el grupo (opcional)</label><textarea id="p-nota" rows="2"></textarea></div>
+            <p class="aviso" id="p-msg" hidden></p>
+            <button class="btn" type="submit">Sumar</button>
+          </form>
+        </div>
+        <h2 style="font-size:var(--l);font-weight:700;margin:48px 0 12px">Personas con acceso</h2>
+        <div style="overflow-x:auto"><table class="t2" id="t-personas"></table></div>
+        <h2 style="font-size:var(--l);font-weight:700;margin:48px 0 12px">Corpus por módulo</h2>
+        <div id="admin-corpus" class="lista"></div>
+        <h2 style="font-size:var(--l);font-weight:700;margin:48px 0 12px">Avances recibidos</h2>
+        <div id="admin-entregas" class="lista"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const MODULOS = [
+  [1, "La pregunta y el cuidado", "Abril"],
+  [2, "Del yo al otro", "Mayo"],
+  [3, "Mirar: fotografía documental", "Junio"],
+  [4, "Escuchar: sonido y paisaje sonoro", "Julio"],
+  [5, "Montar: montaje y archivo", "Agosto"],
+  [6, "Producción y salida", "Septiembre"],
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tam = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const fecha = (t) => new Date(t).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
+let YO = null, CORPUS = [], MIS = [];
+
+async function api(ruta, opts = {}) {
+  const r = await fetch("/api/aula/" + ruta, { credentials: "same-origin", ...opts });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (r.status === 401 && ruta !== "entrar") { irEntrar(d.error); throw new Error(d.error); }
+  if (r.status === 403 && d.codigo === "debe_cambiar") { ver("v-cambiar"); throw new Error(d.error); }
+  if (!r.ok) throw new Error(d.error || "Algo falló.");
+  return d;
+}
+function ver(id) {
+  for (const v of ["v-entrar", "v-cambiar", "v-aula"]) $(v).hidden = v !== id;
+  $("quien").hidden = id === "v-entrar";
+}
+function msg(el, texto, err = false) { el.textContent = texto; el.hidden = !texto; el.classList.toggle("err", !!err); }
+function irEntrar(texto) { YO = null; ver("v-entrar"); msg($("e-error"), texto && texto !== "Inicia sesión para continuar." ? texto : ""); }
+
+async function arrancar() {
+  try { const { usuario } = await fetch("/api/aula/yo", { credentials: "same-origin" }).then(async r => { const d = await r.json(); if (!r.ok) throw d; return d; }); entrar(usuario); }
+  catch (e) { irEntrar(e && e.error); }
+}
+function entrar(u) {
+  YO = u; $("quien-nombre").textContent = u.nombre || u.email;
+  if (u.debeCambiar) return ver("v-cambiar");
+  ver("v-aula"); $("saludo").textContent = "Hola, " + (u.nombre || "").split(" ")[0];
+  $("tab-admin").hidden = u.rol !== "admin";
+  cargar();
+}
+async function cargar() {
+  const [c, m] = await Promise.all([api("corpus"), api("entregas")]);
+  CORPUS = c.corpus; MIS = m.entregas;
+  pintarModulos(); pintarMis();
+  if (YO.rol === "admin") cargarAdmin();
+}
+function pintarModulos() {
+  $("p-modulos").innerHTML = MODULOS.map(([n, nombre, mes]) => {
+    const pelis = CORPUS.filter((p) => p.modulo === n);
+    const mios = MIS.filter((e) => e.modulo === n);
+    return `<details class="modulo" ${n === 1 ? "open" : ""}>
+      <summary><b>${n}. ${esc(nombre)}</b><span>${mes} · ${pelis.length} película${pelis.length === 1 ? "" : "s"}</span></summary>
+      ${pelis.length ? `<div class="pelis">${pelis.map((p) => `<div class="peli">
+          <div class="marco"><iframe src="https://iframe.mediadelivery.net/embed/${esc(p.lib)}/${esc(p.vid)}?autoplay=false&preload=false&responsive=true" loading="lazy" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>
+          <h4>${esc(p.titulo)}</h4>${p.direccion ? `<p>${esc(p.direccion)}</p>` : ""}${p.nota ? `<p>${esc(p.nota)}</p>` : ""}</div>`).join("")}</div>`
+        : `<p class="vacío">Las películas de este módulo se suman antes de que empiece.</p>`}
+      <form class="subir f" data-mod="${n}">
+        <div><label>Subir avance del módulo ${n}</label><input type="file" required></div>
+        <div><label>Nota (opcional)</label><input type="text" maxlength="600" placeholder="Qué es, qué quieres que veamos"></div>
+        <p class="aviso" hidden></p>
+        <button class="mini" type="submit">Subir</button>
+        ${mios.length ? `<div class="lista">${mios.map(filaMia).join("")}</div>` : ""}
+      </form></details>`;
+  }).join("");
+  document.querySelectorAll("form.subir").forEach((f) => f.addEventListener("submit", subir));
+}
+function filaMia(e) {
+  return `<div class="fila"><div class="q"><b>${esc(e.archivo)}</b><span>Módulo ${e.modulo} · ${tam(e.tam)} · ${fecha(e.fecha)}${e.nota ? " · " + esc(e.nota) : ""}</span></div>
+    <div class="acc"><a class="mini ghost" href="/api/aula/archivo?id=${encodeURIComponent(e.id)}">Descargar</a><button class="mini ghost" type="button" data-borrar="${esc(e.id)}">Quitar</button></div></div>`;
+}
+function pintarMis() {
+  $("mis-lista").innerHTML = MIS.length ? MIS.map(filaMia).join("") : `<p class="vacío">Todavía no has subido avances.</p>`;
+}
+async function subir(ev) {
+  ev.preventDefault();
+  const f = ev.target, n = f.dataset.mod, archivo = f.querySelector("input[type=file]").files[0];
+  const nota = f.querySelector("input[type=text]").value, aviso = f.querySelector(".aviso"), b = f.querySelector("button");
+  if (!archivo) return;
+  if (archivo.size > 4.5 * 1048576) return msg(aviso, "En esta prueba el límite es de 4.5 MB por archivo. Los videos grandes irán a Drive en la siguiente versión.", true);
+  b.disabled = true; msg(aviso, "Subiendo…");
+  try {
+    await api(`entregas?modulo=${n}&nombre=${encodeURIComponent(archivo.name)}&nota=${encodeURIComponent(nota)}`, { method: "POST", headers: { "content-type": archivo.type || "application/octet-stream" }, body: archivo });
+    const m = await api("entregas"); MIS = m.entregas; pintarModulos(); pintarMis();
+    const nuevo = document.querySelector(`details.modulo:nth-child(${n})`); if (nuevo) { nuevo.open = true; msg(nuevo.querySelector(".aviso"), "Listo, tu avance quedó guardado."); }
+  } catch (e) { msg(aviso, e.message, true); } finally { b.disabled = false; }
+}
+document.addEventListener("click", async (ev) => {
+  const t = ev.target.closest("[data-borrar]"); if (!t) return;
+  if (!confirm("¿Quitar este archivo? No se puede recuperar.")) return;
+  await api("entregas?id=" + encodeURIComponent(t.dataset.borrar), { method: "DELETE" });
+  const m = await api("entregas"); MIS = m.entregas; pintarModulos(); pintarMis();
+});
+
+// pestañas
+document.querySelectorAll(".pestanas button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".pestanas button").forEach((x) => { x.setAttribute("aria-selected", x === b); $(x.dataset.p).hidden = x !== b; });
+}));
+
+$("f-entrar").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); msg($("e-error"), "");
+  try {
+    const d = await api("entrar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: $("e-correo").value, contrasena: $("e-pass").value }) });
+    $("e-pass").value = ""; entrar(d.usuario);
+  } catch (e) { msg($("e-error"), e.message, true); }
+});
+$("f-cambiar").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if ($("c-nueva").value !== $("c-nueva2").value) return msg($("c-error"), "Las contraseñas nuevas no coinciden.", true);
+  try {
+    const d = await api("contrasena", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ actual: $("c-actual").value, nueva: $("c-nueva").value }) });
+    ev.target.reset(); entrar(d.usuario);
+  } catch (e) { msg($("c-error"), e.message, true); }
+});
+$("f-cuenta").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try { await api("contrasena", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ actual: $("k-actual").value, nueva: $("k-nueva").value }) }); ev.target.reset(); msg($("k-msg"), "Contraseña actualizada."); }
+  catch (e) { msg($("k-msg"), e.message, true); }
+});
+$("btn-salir").addEventListener("click", async () => { await fetch("/api/aula/salir", { method: "POST", credentials: "same-origin" }); irEntrar(); });
+
+// ---------- administración ----------
+$("p-modulo").innerHTML = MODULOS.map(([n, nombre]) => `<option value="${n}">${n}. ${nombre}</option>`).join("");
+async function cargarAdmin() {
+  const [p, e] = await Promise.all([api("admin/personas"), api("admin/entregas")]);
+  $("t-personas").innerHTML = `<tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr>` + p.personas.map((x) => `<tr>
+    <td>${esc(x.nombre)}</td><td>${esc(x.email)}</td><td>${x.rol === "admin" ? "Administración" : "Estudiante"}</td>
+    <td>${x.baja ? "Baja" : x.debeCambiar ? "Falta su primer acceso" : x.sesiones ? "Sesión abierta" : "Sin sesión abierta"}${x.ultimoAcceso ? `<br><span class="small">Último acceso: ${fecha(x.ultimoAcceso)}</span>` : ""}</td>
+    <td><div class="acc" style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="mini ghost" data-acc="restablecer" data-email="${esc(x.email)}">Nueva contraseña</button>
+      <button class="mini ghost" data-acc="cerrar-sesiones" data-email="${esc(x.email)}">Cerrar sesión</button>
+      ${x.email !== YO.email && !x.baja ? `<button class="mini ghost" data-acc="baja" data-email="${esc(x.email)}">Dar de baja</button>` : ""}</div></td></tr>`).join("");
+  $("admin-corpus").innerHTML = CORPUS.length ? CORPUS.slice().sort((a, b) => a.modulo - b.modulo).map((x) => `<div class="fila"><div class="q"><b>${esc(x.titulo)}</b><span>Módulo ${x.modulo}${x.direccion ? " · " + esc(x.direccion) : ""} · librería ${esc(x.lib)}</span></div><div class="acc"><button class="mini ghost" data-quitar-peli="${esc(x.id)}">Quitar</button></div></div>`).join("") : `<p class="vacío">Aún no hay películas en el corpus.</p>`;
+  $("admin-entregas").innerHTML = e.entregas.length ? e.entregas.map((x) => `<div class="fila"><div class="q"><b>${esc(x.nombre)} · ${esc(x.archivo)}</b><span>Módulo ${x.modulo} · ${tam(x.tam)} · ${fecha(x.fecha)}${x.nota ? " · " + esc(x.nota) : ""}</span></div><div class="acc"><a class="mini ghost" href="/api/aula/archivo?id=${encodeURIComponent(x.id)}&de=${encodeURIComponent(x.k)}">Descargar</a></div></div>`).join("") : `<p class="vacío">Todavía no hay avances.</p>`;
+}
+document.addEventListener("click", async (ev) => {
+  const a = ev.target.closest("[data-acc]");
+  if (a) {
+    const accion = a.dataset.acc, email = a.dataset.email;
+    const preguntas = { restablecer: `¿Dar una contraseña temporal nueva a ${email}? Su sesión se cerrará.`, "cerrar-sesiones": `¿Cerrar la sesión abierta de ${email}?`, baja: `¿Quitar el acceso de ${email}?` };
+    if (!confirm(preguntas[accion])) return;
+    try {
+      const d = await api("admin/" + accion, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email }) });
+      if (d.temporal) mostrarTemporal(email, d.temporal);
+      cargarAdmin();
+    } catch (e) { alert(e.message); }
+  }
+  const q = ev.target.closest("[data-quitar-peli]");
+  if (q && confirm("¿Quitar esta película del corpus?")) {
+    const d = await api("admin/corpus?id=" + encodeURIComponent(q.dataset.quitarPeli), { method: "DELETE" });
+    CORPUS = d.corpus; pintarModulos(); cargarAdmin();
+  }
+});
+function mostrarTemporal(email, temporal) {
+  const el = $("a-msg"); el.hidden = false; el.classList.remove("err");
+  el.innerHTML = `Contraseña temporal para ${esc(email)}: <span class="temporal">${esc(temporal)}</span><br><span class="small">Compártela por un medio privado. Solo se muestra esta vez; al entrar, la persona elige la suya.</span>`;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("f-persona").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    const email = $("a-correo").value;
+    const d = await api("admin/personas", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ nombre: $("a-nombre").value, email, rol: $("a-rol").value }) });
+    ev.target.reset(); mostrarTemporal(email, d.temporal); cargarAdmin();
+  } catch (e) { msg($("a-msg"), e.message, true); }
+});
+$("f-corpus").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    const d = await api("admin/corpus", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ modulo: $("p-modulo").value, titulo: $("p-titulo").value, direccion: $("p-dir").value, lib: $("p-lib").value.trim(), vid: $("p-vid").value.trim(), nota: $("p-nota").value }) });
+    CORPUS = d.corpus; ev.target.reset(); msg($("p-msg"), "Película sumada."); pintarModulos(); cargarAdmin();
+  } catch (e) { msg($("p-msg"), e.message, true); }
+});
+
+arrancar();
+</script>
+</body>
+</html>
