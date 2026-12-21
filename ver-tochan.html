@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tochan — Molino</title>
+<title>Tochan — Cinema Canino Streaming</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,7 @@
       <a href="index.html#editorial">Editorial</a>
       <a href="index.html#tienda">Tienda</a>
       <a href="index.html#nosotros">Nosotros</a>
+      <a href="cinema-canino-streaming.html">Cine en Casa</a>
       <a href="apoyanos.html" class="nav-donate">♥ Donar</a>
     </nav>
   </div>
@@ -45,14 +46,33 @@
 <main>
   <section class="sec-molino" style="padding-top:56px; padding-bottom:80px;">
     <div class="wrap">
-      <p class="eyebrow">Molino</p>
+      <a href="cinema-canino-streaming.html" style="font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; opacity:.6;">← Volver al catálogo</a>
+      <p class="eyebrow" style="margin-top:22px; color:var(--canino-bronze);">Cinema Canino Streaming</p>
       <h1 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(28px,4vw,42px); margin-top:10px;">Tochan</h1>
+      <p class="meta" style="font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; color:var(--canino-bronze); text-transform:uppercase; letter-spacing:.04em; margin-top:6px;">Producción de Molino · Dir. José Miguel Barajas García</p>
+
       <p class="lede" style="margin-top:14px; max-width:600px; font-size:16px; opacity:.85;">Ver esta película es gratis — creemos que el cine debe circular libremente. Solo te pedimos tu correo para saber quién forma parte de esta comunidad.</p>
 
-      <div class="gate">
-        <h3>Streaming en pausa</h3>
-        <p>Estamos pausando temporalmente el acceso a nuestro catálogo en streaming, hasta nuevo aviso. Gracias por tu paciencia — síguenos para enterarte en cuanto vuelva a estar disponible.</p>
+      <div class="gate" id="gate">
+        <h3>Déjanos tu correo para ver la película</h3>
+        <p>Es gratis. Solo pedimos tu correo para saber quién forma parte de esta comunidad y avisarte de futuras proyecciones — sin contraseña, sin cuenta.</p>
+        <form id="accesoForm-tochan" name="acceso-tochan" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="max-width:340px; margin:0 auto;">
+          <input type="hidden" name="form-name" value="acceso-tochan">
+          <input type="hidden" name="pelicula" value="Tochan">
+          <p class="hp"><label>No llenes esto: <input name="bot-field"></label></p>
+          <input type="email" id="correo-tochan" name="correo" placeholder="tu@correo.com" required style="width:100%; padding:12px 14px; border-radius:6px; border:1px solid rgba(217,169,106,.4); background:rgba(217,169,106,.06); margin-bottom:12px; font-family:'Work Sans',sans-serif; font-size:15px;">
+          <button type="submit" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg); width:100%;">Ver la película</button>
+        </form>
+        <p style="margin-top:12px; font-size:12.5px;"><a href="#" id="skipAcceso-tochan" style="text-decoration:underline; opacity:.6;">Prefiero no dejar mi correo, solo ver la película</a></p>      </div>
+
+      <div id="video-wrap">
+        <div class="video-frame">
+          <iframe src="https://iframe.mediadelivery.net/embed/720624/d66f34d7-1683-4508-8669-c1d660c916f8?autoplay=false&preload=true&responsive=true" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
+
+      <p style="margin-top:32px; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--canino-bronze);">Sinopsis</p>
+      <p class="lede" style="margin-top:8px; max-width:600px; font-size:16px; opacity:.85;">Resistencia cultural y preservación lingüística en Los Tuxtlas, sur de Veracruz.</p>
 
       <div class="comments-section">
         <h3>Comentarios</h3>
@@ -75,7 +95,7 @@
           <label for="comment-tochan">Comentario</label>
           <textarea id="comment-tochan" name="comentario" required></textarea>
 
-          <button type="submit" class="btn" style="background:var(--molino-gold); color:var(--black);">Enviar comentario</button>
+          <button type="submit" class="btn" style="background:var(--canino-bronze); color:var(--canino-bg);">Enviar comentario</button>
         </form>
       </div>
 
@@ -121,6 +141,46 @@
     toggle.setAttribute('aria-expanded', 'false');
   }));
 
+  const gate = document.getElementById('gate');
+  const videoWrap = document.getElementById('video-wrap');
+  const ACCESS_KEY = 'cexci_streaming_acceso';
+
+  function desbloquear() {
+    gate.style.display = 'none';
+    videoWrap.style.display = 'block';
+  }
+
+  if (localStorage.getItem(ACCESS_KEY)) {
+    desbloquear();
+  }
+
+  const accesoForm = document.getElementById('accesoForm-tochan');
+  if (accesoForm) {
+    accesoForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(accesoForm));
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeFormData(data)
+      }).then(() => {
+        localStorage.setItem(ACCESS_KEY, '1');
+        desbloquear();
+      }).catch(() => {
+        localStorage.setItem(ACCESS_KEY, '1');
+        desbloquear();
+      });
+    });
+  }
+
+  const skipLink = document.getElementById('skipAcceso-tochan');
+  if (skipLink) {
+    skipLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.setItem(ACCESS_KEY, '1');
+      desbloquear();
+    });
+  }
 
   const commentsListEl = document.getElementById('commentsList');
   const emptyStateEl = document.getElementById('commentEmptyState');
