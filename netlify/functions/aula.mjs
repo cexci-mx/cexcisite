@@ -44,6 +44,13 @@ function iguales(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+// Corpus inicial de la prueba; en cuanto la administración edita el corpus, se guarda el suyo.
+const CORPUS_INICIAL = [
+  { id: "ini-architecton", modulo: 3, titulo: "Architecton", direccion: "Viktor Kossakovsky, 2024", lib: "768691", vid: "8903b0ec-3d52-4109-92c5-5d8b8befec46", nota: "Un ensayo visual sobre la piedra, el concreto y lo que la arquitectura revela de una sociedad." },
+  { id: "ini-revolucion", modulo: 6, titulo: "México, la revolución congelada", direccion: "Raymundo Gleyzer, 1971", lib: "768691", vid: "b0a80567-2b51-4ec7-9f53-c3859b566c2e", nota: "Prohibida en México por más de 30 años; hoy en versión restaurada." },
+];
+const leerCorpus = async () => (await datos().get("corpus", { type: "json" })) || CORPUS_INICIAL.slice();
+
 const leerUsuario = (k) => datos().get("usuarios/" + k, { type: "json" });
 const guardarUsuario = (k, u) => datos().setJSON("usuarios/" + k, u);
 
@@ -180,7 +187,7 @@ export default async (req) => {
 
     // ---------- corpus ----------
     if (ruta === "corpus" && m === "GET") {
-      const lista = (await datos().get("corpus", { type: "json" })) || [];
+      const lista = (await leerCorpus());
       return json({ corpus: lista });
     }
 
@@ -287,14 +294,14 @@ export default async (req) => {
         if (!(modulo >= 1 && modulo <= 6)) return error("Módulo no válido.");
         if (!b.titulo || !/^\d+$/.test(String(b.lib || "")) || !/^[0-9a-f-]{36}$/i.test(String(b.vid || "")))
           return error("Revisa el título, la librería (solo números) y el ID del video.");
-        const lista = (await datos().get("corpus", { type: "json" })) || [];
+        const lista = (await leerCorpus());
         lista.push({ id: nuevoId(), modulo, titulo: String(b.titulo).slice(0, 160), direccion: String(b.direccion || "").slice(0, 160), lib: String(b.lib), vid: String(b.vid).toLowerCase(), nota: String(b.nota || "").slice(0, 400) });
         await datos().setJSON("corpus", lista);
         return json({ ok: true, corpus: lista });
       }
       if (r === "corpus" && m === "DELETE") {
         const id = url.searchParams.get("id");
-        const lista = ((await datos().get("corpus", { type: "json" })) || []).filter((x) => x.id !== id);
+        const lista = ((await leerCorpus())).filter((x) => x.id !== id);
         await datos().setJSON("corpus", lista);
         return json({ ok: true, corpus: lista });
       }
