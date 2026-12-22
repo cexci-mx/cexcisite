@@ -10,7 +10,7 @@
   var DIAS_PROVISIONALES = [];          // días con tarifa provisional (hoy ninguno)
   var REDONDEO_DEPOSITO = 500;          // PENDIENTE: redondeo del depósito
   var REDONDEO_TOTAL = 10;              // PENDIENTE: redondeo de los totales
-  var WHATSAPP = '524425057004';
+  var WHATSAPP = '524794822386';
   var CLAVE = 'molino-renta-v1';
   var NIVELES = ['estudiante', 'independiente', 'comercial'];
   var NOMBRE = { estudiante: 'Estudiante', independiente: 'Cine independiente', comercial: 'Comercial' };
