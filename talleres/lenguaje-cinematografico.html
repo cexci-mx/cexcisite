@@ -52,7 +52,7 @@
       <span class="tag">Presencial · Querétaro</span>
       <h1 class="mega">Lenguaje cinematográfico</h1>
       <p class="lede">¿Tienes una historia que quieres contar? Aquí encuentras el espacio para desarrollarla. A tu ritmo, a tu tiempo.</p>
-      <div class="actions"><a class="btn" href="https://wa.me/524794822386?text=Hola%2C%20quiero%20apartar%20un%20lugar%20en%20el%20taller%20de%20Lenguaje%20cinematogr%C3%A1fico%20%28Casa%20de%20Cultura%29.%20Prefiero%20el%20grupo%20de%3A%20%0AOrigen%3A%20sitio%2C%20Lenguaje%20cinematogr%C3%A1fico">Apartar por WhatsApp</a><a class="btn ghost" href="#datos">Fechas y costo</a></div>
+      <div class="actions"><a class="btn" href="https://wa.me/524794822386?text=Hola%2C%20quiero%20apartar%20un%20lugar%20en%20el%20taller%20de%20Lenguaje%20cinematogr%C3%A1fico%20%28Casa%20de%20Cultura%29.%20Prefiero%20el%20grupo%20de%3A%20%0AOrigen%3A%20sitio%2C%20Lenguaje%20cinematogr%C3%A1fico">Apartar por WhatsApp</a><a class="btn ghost" href="#registro">Llenar mi registro</a></div>
     </div>
   </section>
   <section class="band on-papel">
@@ -66,9 +66,75 @@
       <h2 class="mega" style="font-size:clamp(2.4rem,7vw,6.4rem);margin-bottom:clamp(20px,3vw,36px)">Fechas y costo</h2>
       <dl class="big-facts"><div><dt>Inicia</dt><dd>Lunes 11 o jueves 14 de enero</dd></div><div><dt>Horario</dt><dd>16:00 a 18:00, una vez por semana</dd></div><div><dt>Duración</dt><dd>Enero a junio de 2027</dd></div><div><dt>Sede</dt><dd>Casa de Cultura Josefa Vergara y Hernández, Querétaro</dd></div><div><dt>Edad</dt><dd>Desde 16 años</dd></div><div><dt>Grupos</dt><dd>Lunes o jueves</dd></div></dl>
       <div class="inscribe">
-        <div><ol class="steps"><li><span><b>Escríbenos por WhatsApp.</b> Dinos si prefieres el grupo de lunes o el de jueves.</span></li><li><span><b>Aparta tu lugar.</b> Te enviamos los datos para pagar por transferencia.</span></li><li><span><b>Llega a tu primera clase.</b> Lunes 11 o jueves 14 de enero a las 16:00.</span></li></ol></div>
+        <div><ol class="steps"><li><span><b>Llena tu registro</b> <a class="link" href="#registro">aquí abajo</a>, toma un minuto. O escríbenos por WhatsApp.</span></li><li><span><b>Aparta tu lugar.</b> Te enviamos los datos para pagar por transferencia.</span></li><li><span><b>Llega a tu primera clase.</b> Lunes 11 o jueves 14 de enero a las 16:00.</span></li></ol></div>
         <div class="ws-side"><p class="price">$350<small>al mes</small></p><a class="btn" href="https://wa.me/524794822386?text=Hola%2C%20quiero%20apartar%20un%20lugar%20en%20el%20taller%20de%20Lenguaje%20cinematogr%C3%A1fico%20%28Casa%20de%20Cultura%29.%20Prefiero%20el%20grupo%20de%3A%20%0AOrigen%3A%20sitio%2C%20Lenguaje%20cinematogr%C3%A1fico">Apartar por WhatsApp</a></div>
       </div>
+    </div>
+  </section>
+  <section id="registro" class="band on-papel">
+    <div class="inner">
+      <h2 class="mega" style="font-size:clamp(2.4rem,7vw,6.4rem);margin-bottom:clamp(12px,2vw,20px)">Tu registro</h2>
+      <p class="lede" style="max-width:720px;margin-bottom:clamp(20px,3vw,32px)">Déjanos tus datos y el grupo que prefieres. Te escribimos por WhatsApp para apartar tu lugar.</p>
+      <form class="form" id="registro-form" name="registro-lenguaje-cinematografico" method="POST" action="/talleres/gracias-registro.html" data-netlify="true" netlify-honeypot="empresa">
+        <input type="hidden" name="form-name" value="registro-lenguaje-cinematografico">
+        <input type="hidden" name="origen" id="reg-origen" value="sitio">
+        <p class="hp"><label>No llenes este campo <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+        <label>Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
+        <div class="row2">
+          <label>WhatsApp<input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="442 000 0000" required></label>
+          <label>Edad<input type="text" name="edad" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="Desde 16 años" required></label>
+        </div>
+        <label>Correo <span class="opt">(opcional)</span><input type="email" name="correo" autocomplete="email"></label>
+        <fieldset><legend>¿Qué grupo prefieres?</legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="grupo" value="Lunes" required>Lunes, desde el 11 de enero</label>
+            <label class="check"><input type="radio" name="grupo" value="Jueves">Jueves, desde el 14 de enero</label>
+          </div>
+          <span class="small">Los dos son de 16:00 a 18:00 en la Casa de Cultura Josefa Vergara y Hernández.</span>
+        </fieldset>
+        <label>¿Tienes experiencia en cine o video?
+          <select name="experiencia" required><option value="">Elige una opción</option><option>Ninguna, quiero empezar</option><option>Algo, por mi cuenta</option><option>Tomé clases o talleres</option><option>Estudié o trabajo en cine o video</option></select></label>
+        <label>¿Hay alguna historia que te gustaría contar? <span class="opt">(opcional)</span><textarea name="historia" maxlength="600"></textarea></label>
+        <label>¿Cómo te enteraste?
+          <select name="como_se_entero"><option value="">Elige una opción</option><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>Me lo recomendaron</option><option>Casa de Cultura</option><option>Otro</option></select></label>
+        <label class="check"><input type="checkbox" name="datos" value="sí" required>Acepto que CEXCI use mis datos solo para dar seguimiento a mi registro.</label>
+        <p class="small">El taller cuesta $350 al mes. Para inscribirte en la Casa de Cultura necesitarás copia de tu INE y comprobante de domicilio (si eres menor de edad: foto infantil, acta de nacimiento, CURP e INE de tu mamá, papá o tutor). Te lo recordamos por WhatsApp.</p>
+        <button class="btn" type="submit">Enviar mi registro</button>
+      </form>
+      <div id="registro-ok" hidden style="max-width:720px">
+        <h3 style="font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 12px">¡Gracias! Ya tenemos tu registro. 🎬</h3>
+        <p>Te escribimos por WhatsApp para apartar tu lugar. Si quieres adelantarte, mándanos un mensaje:</p>
+        <p><a class="btn" id="registro-wa" href="https://wa.me/524794822386">Escribir por WhatsApp</a></p>
+      </div>
+      <script>
+      (function () {
+        var f = document.getElementById('registro-form');
+        if (!f || !window.fetch || !window.URLSearchParams) return;
+        var q = new URLSearchParams(location.search);
+        var g = (q.get('grupo') || '').toLowerCase();
+        f.querySelectorAll('input[name="grupo"]').forEach(function (r) { if (r.value.toLowerCase() === g) r.checked = true; });
+        var src = q.get('utm_source') || q.get('origen');
+        if (src) document.getElementById('reg-origen').value = src.slice(0, 40);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var b = f.querySelector('button[type="submit"]');
+          b.disabled = true; b.textContent = 'Enviando…';
+          fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.status);
+              var grupo = (f.querySelector('input[name="grupo"]:checked') || {}).value || '';
+              var msg = 'Hola, soy ' + f.nombre.value.trim() + '. Ya llené mi registro para el taller de Lenguaje cinematográfico, grupo del ' + grupo.toLowerCase() + '.';
+              document.getElementById('registro-wa').href = 'https://wa.me/524794822386?text=' + encodeURIComponent(msg);
+              f.hidden = true;
+              var ok = document.getElementById('registro-ok'); ok.hidden = false; ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .catch(function () {
+              b.disabled = false; b.textContent = 'Enviar mi registro';
+              alert('No se pudo enviar tu registro. Intenta de nuevo o escríbenos por WhatsApp al 479 482 2386.');
+            });
+        });
+      })();
+      </script>
     </div>
   </section>
   <section class="band on-papel">
