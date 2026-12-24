@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema Canino | Cine al aire libre y talleres en Querétaro</title>
+<meta name="description" content="Funciones de cine al aire libre y talleres para escuelas y municipios de Querétaro.">
+<link rel="canonical" href="https://www.cexci.mx/cinemacanino">
+<link rel="icon" href="/img/canino-logo-circulo.png">
+<meta name="theme-color" content="#0B2A1B">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Cinema Canino">
+<meta property="og:title" content="Cinema Canino | Cine al aire libre y talleres">
+<meta property="og:description" content="Funciones de cine al aire libre y talleres para escuelas y municipios de Querétaro.">
+<meta property="og:url" content="https://www.cexci.mx/cinemacanino">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.cexci.mx/img/cinemacanino-portada.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{--verde:#0B2A1B;--crema:#F7F1E6;--bronce:#E0A263;--pad:clamp(20px,6vw,96px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,Arial,sans-serif;background:var(--crema);color:var(--verde);font-size:1.0625rem;line-height:1.6}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{display:block;max-width:100%}h1,h2,h3,p,ul{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--bronce);outline-offset:3px}
+h1{font-size:clamp(2.5rem,8vw,6rem);font-weight:800;line-height:1;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:1.3rem;font-weight:600;line-height:1.3}
+.hero{position:relative;min-height:min(100svh,920px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:28px var(--pad) 48px;color:var(--crema);background:var(--verde)}
+.hero>.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,13,.55),rgba(6,20,13,.35) 35%,rgba(6,20,13,.92))}
+.hero>div{position:relative;z-index:1}
+.logo{width:clamp(104px,14vw,168px);height:auto}
+.hero p{font-size:clamp(1.1rem,2vw,1.4rem);max-width:36em;margin-top:20px}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;font-weight:600;text-decoration:none;background:var(--bronce);color:var(--verde)}
+.b.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.b:hover{text-decoration:underline}
+section{padding:clamp(56px,9vw,120px) var(--pad)}
+.entrada{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5;max-width:34em}
+.dos{display:grid;gap:24px;margin-top:40px}
+.caja{background:var(--verde);color:var(--crema);display:flex;flex-direction:column}
+.caja img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.caja>div{padding:28px clamp(20px,4vw,40px) 36px;display:grid;gap:12px}
+.caja h2{font-size:clamp(2rem,4vw,3rem)}
+.oscuro{background:var(--verde);color:var(--crema)}
+.lista{display:grid;gap:28px;margin-top:40px}
+.lista>div{border-top:2px solid currentColor;padding-top:16px;display:grid;gap:6px;align-content:start}
+.fechas{list-style:none;padding:0;margin-top:36px}
+.fechas li{display:grid;gap:2px;padding:18px 0;border-top:1px solid #A89C84}
+.fechas b{font-weight:600}
+.bronce{background:var(--bronce)}
+.datos{display:grid;gap:8px;margin-top:28px;font-size:clamp(1.15rem,3.4vw,1.7rem);font-weight:600;overflow-wrap:anywhere}
+.datos a{padding:6px 0;width:fit-content}
+footer{padding:28px var(--pad) 40px;background:var(--verde);color:var(--crema);font-size:.95rem}
+@media(min-width:760px){.dos{grid-template-columns:1fr 1fr}.lista{grid-template-columns:repeat(3,1fr);gap:40px 36px}.fechas li{grid-template-columns:12em 1fr 18em;gap:24px}.cierre{display:grid;grid-template-columns:1fr 1fr;gap:64px}.datos{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="fondo" src="/img/cinemacanino-portada.jpg" alt="Función nocturna en una hacienda: público sobre el pasto frente a una pantalla, entre palmeras">
+  <div><img class="logo" src="/img/cinemacanino-logo.png" alt="Cinema Canino"></div>
+  <div>
+    <h1>Cine para ver y hacer juntos</h1>
+    <p>Llevamos funciones al aire libre y talleres de cine a escuelas, plazas y comunidades de Querétaro.</p>
+    <div class="botones"><a class="b" href="#contacto">Platiquemos</a><a class="b linea" href="#escuelas">Para escuelas</a><a class="b linea" href="#municipios">Para municipios</a></div>
+  </div>
+</header>
+<main>
+<section aria-label="Quiénes somos"><p class="entrada">Cinema Canino es un cine itinerante. Convertimos plazas, jardines y haciendas en salas al aire libre, y acompañamos a niñas, niños, jóvenes y comunidades a filmar sus propias historias.</p>
+  <div class="dos">
+    <article class="caja"><img src="/img/cinemacanino-funcion.jpg" alt="Público en sillas bajo un domo viendo una película" loading="lazy"><div><h2>Funciones</h2><p>Llevamos la película, la pantalla y el sonido. Al final, conversamos con el público.</p></div></article>
+    <article class="caja"><img src="/img/cinemacanino-taller.jpg" alt="Grupo de un taller practica con cámaras, monitor y luces" loading="lazy"><div><h2>Talleres</h2><p>El grupo imagina, filma con celular y estrena un cortometraje propio. No se necesita experiencia.</p></div></article>
+  </div>
+</section>
+<section id="escuelas" class="oscuro"><h2>Para escuelas</h2><p class="entrada" style="margin-top:20px">Talleres para primaria, secundaria y preparatoria. El tema, las sesiones y el horario se ajustan a cada escuela, con opción de salidas a campo.</p>
+  <div class="lista">
+    <div><h3>Mirar con atención</h3><p>Descubren cómo una película usa la imagen, el texto, el ruido, la música, los diálogos y el silencio.</p></div>
+    <div><h3>Trabajar en equipo</h3><p>Cada quien tiene una función y las funciones rotan, para que todos participen.</p></div>
+    <div><h3>Elegir un enfoque</h3><p>Medio ambiente, convivencia, historia local, oficios o un proyecto que ya tengan en clase.</p></div>
+  </div>
+  <h2 style="margin-top:clamp(56px,8vw,96px);font-size:clamp(1.6rem,3.4vw,2.4rem)">Cómo cuidamos al grupo</h2>
+  <div class="lista">
+    <div><h3>Siempre acompañados</h3><p>Una persona docente o responsable de la escuela está en todas las sesiones.</p></div>
+    <div><h3>Imagen protegida</h3><p>Solo se graba con autorización por escrito de madres, padres o tutores.</p></div>
+    <div><h3>Los cortos son del grupo</h3><p>Se quedan en la escuela y no se publican sin su permiso.</p></div>
+  </div>
+</section>
+<section id="municipios"><h2>Para municipios</h2><p class="entrada" style="margin-top:20px">Funciones gratuitas para el público y el taller «El municipio se cuenta», donde la comunidad filma los oficios de su lugar y a quienes los mantienen vivos.</p>
+  <div class="lista">
+    <div><h3>Oficios y tradiciones</h3><p>El trabajo, la fiesta y la receta, contados por quienes los sostienen.</p></div>
+    <div><h3>Lengua y memoria</h3><p>Historias en lengua originaria y recuerdos de cómo nació cada barrio.</p></div>
+    <div><h3>Territorio y cuidado</h3><p>El agua, el cerro y las redes de vecinas y vecinos que se acompañan.</p></div>
+  </div>
+</section>
+<section aria-labelledby="hicimos" style="padding-top:0"><h2 id="hicimos">Lo que hicimos en 2026</h2>
+  <ul class="fechas">
+    <li><b>26 de septiembre</b><span><i>Juana Gallo</i></span><span>Al aire libre, en hacienda</span></li>
+    <li><b>29 de agosto</b><span><i>Los reyes del pueblo que no existe</i>, a beneficio de Casa Hogar San Pablo I.A.P.</span><span>Hacienda Tlacote el Bajo</span></li>
+    <li><b>22 de agosto</b><span><i>La Casa</i>, con charla y entrada libre</span><span>Centro Cultural Casa del Faldón</span></li>
+    <li><b>15 de agosto</b><span><i>Has de volver, Marisol</i> y <i>Buscando a Noriega</i></span><span>La Zacatecana, Casa Museo</span></li>
+    <li><b>1 de agosto</b><span><i>Tochan</i>, con Cine Mapache y El Farolito</span><span>Xalapa, Veracruz</span></li>
+  </ul>
+</section>
+<section class="oscuro"><h2>Quién lo dirige</h2><p class="entrada" style="margin-top:20px">Melnyk Ferman Gutiérrez, cineasta egresado de la Escuela Veracruzana de Cine Luis Buñuel. Dirigió <i>Buscando a Noriega</i> (2025) y fue productor y director de fotografía de <i>Tochan</i> (2021). Imparte talleres de cine en la Casa de Cultura Josefa Vergara, en Querétaro.</p></section>
+<section id="contacto" class="bronce"><div class="cierre"><div><h2>¿Dónde ponemos la pantalla?</h2><p class="entrada" style="margin-top:20px">Cuéntanos de tu escuela o tu municipio y armamos juntos la propuesta.</p></div>
+  <div class="datos"><a href="https://wa.me/524425057004?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Cinema%20Canino.">WhatsApp 442 505 7004</a><a href="mailto:cinemacanino@gmail.com">cinemacanino@gmail.com</a><a href="https://instagram.com/cinemacanino">Instagram @cinemacanino</a></div></div></section>
+</main>
+<footer>Cinema Canino es un proyecto del Centro de Experimentación Cinematográfica. Querétaro, México.</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8824a9abda2a48f0a9745580e4fc8cbb"}'></script>
+</body>
+</html>
