@@ -1,0 +1,4 @@
+[build]
+  publish = "."
+[context.deploy-preview]
+  command = "node prueba-llave.mjs"
