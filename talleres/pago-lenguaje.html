@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu pago | CEXCI</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../cexci.css">
+<link rel="stylesheet" href="../talleres.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html" aria-label="CEXCI, inicio"><span class="logo">ce<i>x</i>ci</span><span>CEXCI</span></a>
+</header>
+<main>
+  <section class="band on-menta" style="min-height:70vh">
+    <div class="inner">
+      <h1 class="mega" id="titulo" style="font-size:clamp(2.4rem,7vw,6.4rem)" aria-live="polite">Revisando tu pago…</h1>
+      <p class="lede" id="texto" style="max-width:720px">Un momento, lo confirmamos con Mercado Pago.</p>
+      <div class="actions"><a class="btn" id="wa" href="https://wa.me/524794822386">Escribir por WhatsApp</a><a class="btn ghost" href="lenguaje-cinematografico.html">Volver al taller</a></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('order_id') || '', intentos = 0;
+  function pon(t, x, w) {
+    document.getElementById('titulo').textContent = t; document.getElementById('texto').textContent = x;
+    document.getElementById('wa').href = 'https://wa.me/524794822386?text=' + encodeURIComponent(w);
+  }
+  function pendiente() { pon('Tu pago está en proceso', 'Mercado Pago todavía no lo confirma. No vuelvas a pagar: si ya lo hiciste, te escribimos por WhatsApp en cuanto se acredite.', 'Hola, hice mi pago del taller de Lenguaje cinematográfico y aparece en proceso.'); }
+  function revisa() {
+    fetch('/api/pago/estado?order_id=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.estado === 'pagado') {
+        var dia = d.grupo === 'jueves' ? 'jueves 14' : 'lunes 11';
+        pon('¡Bienvenido, bienvenida! 🎬', 'Recibimos tu pago de $' + d.monto + ', que cubre ' + d.concepto + '. Tu lugar está apartado: empezamos el ' + dia + ' de enero, a las 16:00, en la Casa de Cultura Josefa Vergara y Hernández.', 'Hola, ya pagué en línea el taller de Lenguaje cinematográfico, grupo del ' + d.grupo + '.');
+      } else if (d.estado === 'no_pagado') {
+        pon('El pago no se completó', 'No se hizo ningún cargo por este intento. Puedes volver a intentarlo desde tu registro o escribirnos por WhatsApp.', 'Hola, no pude completar mi pago del taller de Lenguaje cinematográfico.');
+      } else if (d.estado === 'pendiente' && ++intentos < 5) { setTimeout(revisa, 3000); }
+      else pendiente();
+    }).catch(pendiente);
+  }
+  if (id) revisa(); else pendiente();
+})();
+</script>
+</body>
+</html>

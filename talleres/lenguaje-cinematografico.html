@@ -66,7 +66,7 @@
       <h2 class="mega" style="font-size:clamp(2.4rem,7vw,6.4rem);margin-bottom:clamp(20px,3vw,36px)">Fechas y costo</h2>
       <dl class="big-facts"><div><dt>Inicia</dt><dd>Lunes 11 o jueves 14 de enero</dd></div><div><dt>Horario</dt><dd>16:00 a 18:00, una vez por semana</dd></div><div><dt>Duración</dt><dd>Enero a junio de 2027</dd></div><div><dt>Sede</dt><dd>Casa de Cultura Josefa Vergara y Hernández, Querétaro</dd></div><div><dt>Edad</dt><dd>Desde 16 años</dd></div><div><dt>Grupos</dt><dd>Lunes o jueves</dd></div></dl>
       <div class="inscribe">
-        <div><ol class="steps"><li><span><b>Llena tu registro</b> <a class="link" href="#registro">aquí abajo</a>, toma un minuto. O escríbenos por WhatsApp.</span></li><li><span><b>Aparta tu lugar.</b> Te enviamos los datos para pagar por transferencia.</span></li><li><span><b>Llega a tu primera clase.</b> Lunes 11 o jueves 14 de enero a las 16:00.</span></li></ol></div>
+        <div><ol class="steps"><li><span><b>Llena tu registro</b> <a class="link" href="#registro">aquí abajo</a>, toma un minuto. O escríbenos por WhatsApp.</span></li><li><span id="paso-pago"><b>Aparta tu lugar.</b> Te enviamos los datos para pagar por transferencia.</span></li><li><span><b>Llega a tu primera clase.</b> Lunes 11 o jueves 14 de enero a las 16:00.</span></li></ol></div>
         <div class="ws-side"><p class="price">$350<small>al mes</small></p><a class="btn" href="https://wa.me/524794822386?text=Hola%2C%20quiero%20apartar%20un%20lugar%20en%20el%20taller%20de%20Lenguaje%20cinematogr%C3%A1fico%20%28Casa%20de%20Cultura%29.%20Prefiero%20el%20grupo%20de%3A%20%0AOrigen%3A%20sitio%2C%20Lenguaje%20cinematogr%C3%A1fico">Apartar por WhatsApp</a></div>
       </div>
     </div>
@@ -103,7 +103,13 @@
       </form>
       <div id="registro-ok" hidden style="max-width:720px">
         <h3 style="font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 12px">¡Gracias! Ya tenemos tu registro. 🎬</h3>
-        <p>Te escribimos por WhatsApp para apartar tu lugar. Si quieres adelantarte, mándanos un mensaje:</p>
+        <div id="pago" hidden style="margin-bottom:28px">
+          <p style="margin-bottom:14px"><b>Aparta tu lugar</b> pagando <span id="pago-concepto"></span>. Puedes hacerlo con tarjeta o con los medios que te muestre Mercado Pago.</p>
+          <p><button class="btn" type="button" id="pago-btn">Pagar con Mercado Pago</button></p>
+          <p class="small" id="pago-error" role="alert" hidden style="margin-top:12px">No se pudo abrir el pago. Intenta de nuevo o escríbenos por WhatsApp.</p>
+          <p style="margin-top:24px">¿Prefieres pagar por transferencia o tienes una duda?</p>
+        </div>
+        <p id="sin-pago">Te escribimos por WhatsApp para apartar tu lugar. Si quieres adelantarte, mándanos un mensaje:</p>
         <p><a class="btn" id="registro-wa" href="https://wa.me/524794822386">Escribir por WhatsApp</a></p>
       </div>
       <script>
@@ -115,6 +121,23 @@
         f.querySelectorAll('input[name="grupo"]').forEach(function (r) { if (r.value.toLowerCase() === g) r.checked = true; });
         var src = q.get('utm_source') || q.get('origen');
         if (src) document.getElementById('reg-origen').value = src.slice(0, 40);
+        var $ = function (id) { return document.getElementById(id); };
+        // El pago en línea aparece solo si está activo; si no, la página queda como siempre.
+        fetch('/api/pago/lenguaje').then(function (r) { return r.ok ? r.json() : {}; }).then(function (p) {
+          if (!p.disponible) return;
+          $('pago-concepto').textContent = p.concepto + ' ($' + p.monto + ')';
+          $('pago-btn').textContent = 'Pagar $' + p.monto + ' con Mercado Pago';
+          $('paso-pago').innerHTML = '<b>Aparta tu lugar.</b> Al enviar tu registro puedes pagar en línea con Mercado Pago, o por transferencia.';
+          $('pago').hidden = false; $('sin-pago').hidden = true;
+        }).catch(function () {});
+        $('pago-btn').addEventListener('click', function () {
+          var b = this, texto = b.textContent;
+          b.disabled = true; b.textContent = 'Abriendo Mercado Pago…'; $('pago-error').hidden = true;
+          fetch('/api/pago/lenguaje', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: f.nombre.value, whatsapp: f.whatsapp.value, grupo: (f.querySelector('input[name="grupo"]:checked') || {}).value }) })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (!d.url) throw new Error(); location.href = d.url; })
+            .catch(function () { b.disabled = false; b.textContent = texto; $('pago-error').hidden = false; });
+        });
         f.addEventListener('submit', function (e) {
           e.preventDefault();
           var b = f.querySelector('button[type="submit"]');
