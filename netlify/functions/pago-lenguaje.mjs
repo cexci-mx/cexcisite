@@ -35,6 +35,11 @@ export default async (req, context) => {
     const ref = `LEN-${grupo}-${crypto.randomBytes(8).toString("hex")}`;
     const orden = await crearOrden(token, { ref, grupo, origen: url.origin, precio });
     if (!orden.id || !/^https:\/\/[^/]*mercadopago\.[^/]+\//.test(orden.checkout_url || "")) throw new Error("Respuesta sin enlace de pago");
+    // Seguro: la vista previa solo cobra de prueba y el sitio publicado solo cobra de verdad.
+    if (/^ORDTST/i.test(orden.id) === (contexto === "production")) {
+      console.error("pago-lenguaje: la llave no corresponde a este entorno");
+      return json({ error: "La llave de Mercado Pago no corresponde a este entorno", codigo: "llave_equivocada" }, 503);
+    }
     await registros().setJSON(ref, { ref, orden: orden.id, nombre, whatsapp, grupo, ...precio, estado: "pendiente", creado: new Date().toISOString() });
     return json({ url: orden.checkout_url });
   } catch (e) {

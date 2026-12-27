@@ -135,7 +135,7 @@
           b.disabled = true; b.textContent = 'Abriendo Mercado Pago…'; $('pago-error').hidden = true;
           fetch('/api/pago/lenguaje', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: f.nombre.value, whatsapp: f.whatsapp.value, grupo: (f.querySelector('input[name="grupo"]:checked') || {}).value }) })
             .then(function (r) { return r.json(); })
-            .then(function (d) { if (!d.url) throw new Error(); location.href = d.url; })
+            .then(function (d) { if (d.codigo === 'llave_equivocada') $('pago-error').textContent = 'Vista previa: la llave de Mercado Pago guardada no es la de prueba. No se hizo ningún cobro.'; if (!d.url) throw new Error(); location.href = d.url; })
             .catch(function () { b.disabled = false; b.textContent = texto; $('pago-error').hidden = false; });
         });
         f.addEventListener('submit', function (e) {

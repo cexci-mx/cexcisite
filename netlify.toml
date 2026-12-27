@@ -1,4 +1,0 @@
-[build]
-  publish = "."
-[context.deploy-preview]
-  command = "node prueba-mp.mjs"
