@@ -105,7 +105,7 @@
         <p><b>Solo puedes solicitar una.</b> Elige la que de verdad necesitas para tomar el diplomado: tu solicitud participa únicamente por esa beca y, si no la obtienes, no pasa a las otras.</p>
         <p>Los porcentajes son sobre el costo del diplomado. Damos prioridad a proyectos ligados al propio territorio o comunidad de quien postula.</p>
         <dl class="big-facts"><div><dt>Solicitud</dt><dd>Desde hoy y hasta el 31 de enero de 2027</dd></div><div><dt>Resultados</dt><dd>12 de febrero de 2027</dd></div></dl>
-        <p><b>Qué te pedimos:</b> tu postulación al diplomado; una carta breve de motivos o, si lo prefieres, un video de hasta 2 minutos; contarnos tu situación económica; cómo se liga tu proyecto a tu territorio o comunidad, y tu compromiso de terminar tu documental.</p>
+        <p><b>Cómo se solicita:</b> al postularte, marca la beca que quieres. La platicamos en tu entrevista y después te enviamos un enlace para que nos cuentes, por escrito o en un video de hasta 2 minutos, por qué la solicitas, tu situación económica y cómo se liga tu proyecto a tu territorio o comunidad. Tienes hasta el 7 de febrero para enviarlo, con tu compromiso de terminar tu documental.</p>
         <p><b>Qué no cubre la beca:</b> la inscripción de $1,000. Con la beca del 100% es lo único que pagas. Con las del 50% y 25% se paga solo si eliges 2 o 6 pagos; en pago único no hay inscripción.</p>
         <p class="small">Si no obtienes beca, todavía alcanzas el precio de pronto pago, que vale hasta el 15 de febrero.</p>
         <div class="actions"><a class="btn" href="#postular">Postularme y solicitar beca</a></div>
@@ -138,35 +138,14 @@
           <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
           <label>WhatsApp<input type="tel" name="whatsapp" autocomplete="tel" required></label>
         </div>
-        <div class="row2">
-          <label>Ciudad y país<input type="text" name="ciudad" required></label>
-          <label>Ocupación <span class="opt">(opcional)</span><input type="text" name="ocupacion"></label>
-        </div>
+        <label>Ciudad y país<input type="text" name="ciudad" required></label>
         <label>Experiencia en cine o video
           <select name="experiencia" required><option value="">Elige una opción</option><option>Ninguna</option><option>Aficionado</option><option>Estudié cine o video</option><option>Profesional</option></select></label>
         <label>¿Qué tema o lugar quieres documentar?<textarea name="tema" maxlength="600" required></textarea></label>
-        <label>¿Por qué quieres tomar el diplomado?<textarea name="motivo" maxlength="600" required></textarea></label>
-        <fieldset><legend>¿Con qué equipo cuentas?</legend>
-          <div class="checks"><label class="check"><input type="checkbox" name="equipo" value="Celular">Celular</label><label class="check"><input type="checkbox" name="equipo" value="Cámara">Cámara</label><label class="check"><input type="checkbox" name="equipo" value="Micrófono">Micrófono</label><label class="check"><input type="checkbox" name="equipo" value="Computadora para editar">Computadora para editar</label></div></fieldset>
-        <div class="row2">
-          <label>Plan de pago que te interesa
-            <select name="plan" required><option value="">Elige un plan</option><option value="Pago único">Pago único (sin inscripción)</option><option value="2 pagos">2 pagos (más inscripción de $1,000)</option><option value="6 pagos mensuales">6 pagos mensuales (más inscripción de $1,000)</option></select></label>
-          <label>Me interesa
-            <select name="interes" required><option value="">Elige una opción</option><option>El diplomado</option><option>Los talleres de entrada</option><option>Ambos</option></select></label>
-        </div>
         <label>¿Quieres solicitar beca?
           <select name="beca" id="beca-sel" required><option value="">Elige una opción</option><option>No</option><option value="Sí, beca completa (100%)">Sí, beca del 100% (hay 2)</option><option value="Sí, beca parcial (50%)">Sí, beca del 50% (hay 3)</option><option value="Sí, beca parcial (25%)">Sí, beca del 25% (hay 4)</option></select></label>
-        <p class="small" id="beca-nota">Solo puedes solicitar una. Elige la que de verdad necesitas: participas únicamente por esa y, si no la obtienes, tu solicitud no pasa a las otras. Con la del 100% pagas solo la inscripción de $1,000.</p>
-        <div id="beca-campos" hidden style="display:grid;gap:16px">
-          <label>Carta breve de motivos: ¿por qué solicitas la beca?<textarea name="beca_motivos" id="beca-motivos" maxlength="1500"></textarea></label>
-          <label>O, si lo prefieres, el enlace a un video de hasta 2 minutos en el que nos lo cuentes <span class="opt">(Google Drive o YouTube oculto)</span><input type="url" name="beca_video" id="beca-video" placeholder="https://"></label>
-          <label>Cuéntanos tu situación económica<textarea name="beca_situacion" maxlength="1000"></textarea></label>
-          <label>¿Cómo se liga tu proyecto a tu territorio o comunidad?<textarea name="beca_territorio" maxlength="1000"></textarea></label>
-          <label class="check"><input type="checkbox" name="beca_compromiso" value="sí">Me comprometo a terminar y entregar mi documental si recibo la beca.</label>
-          <p class="small">Recibimos solicitudes hasta el 31 de enero de 2027. Resultados: 12 de febrero de 2027.</p>
-        </div>
-        <label>Enlace a un trabajo tuyo <span class="opt">(opcional)</span><input type="url" name="enlace" placeholder="https://"></label>
-        <label>¿Cómo te enteraste?<input type="text" name="como_se_entero"></label>
+        <p class="small" id="beca-nota">Solo puedes solicitar una. Elige la que de verdad necesitas: participas únicamente por esa y, si no la obtienes, tu solicitud no pasa a las otras. Lo platicamos en la entrevista y después te enviamos un enlace para contarnos tus motivos. Solicitudes hasta el 31 de enero; resultados el 12 de febrero.</p>
+        <label>¿Cómo te enteraste? <span class="opt">(opcional)</span><input type="text" name="como_se_entero"></label>
         <label class="check"><input type="checkbox" name="sabados" value="sí" required>Puedo asistir los sábados de 10:00 a 13:00 (hora del centro de México).</label>
         <label class="check"><input type="checkbox" name="mayor_de_edad" value="sí" required>Soy mayor de edad.</label>
         <label class="check"><input type="checkbox" name="datos" value="sí" required>Acepto que CEXCI use mis datos solo para dar seguimiento a mi postulación.</label>
@@ -174,17 +153,8 @@
       </form>
       <script>
       {
-        var bs = document.getElementById('beca-sel'), bc = document.getElementById('beca-campos');
+        var bs = document.getElementById('beca-sel');
         if (bs && Date.now() >= Date.UTC(2027, 1, 1, 6)) { bs.innerHTML = '<option>No</option>'; bs.closest('label').hidden = true; document.getElementById('beca-nota').hidden = true; }
-        if (bs && bc) bs.addEventListener('change', function () {
-          var si = bs.value.indexOf('Sí') === 0; bc.hidden = !si;
-          bc.querySelectorAll('textarea').forEach(function (t) { t.required = si; });
-          bc.querySelector('input[type=checkbox]').required = si;
-          ajustaMotivos();
-        });
-        var bm = document.getElementById('beca-motivos'), bv = document.getElementById('beca-video');
-        function ajustaMotivos() { if (bm && bv && bs) bm.required = bs.value.indexOf('Sí') === 0 && !bv.value.trim(); }
-        if (bv) bv.addEventListener('input', ajustaMotivos);
         var f = document.querySelector('form[name="postulacion-diplomado"]');
         if (f) f.addEventListener('submit', function () {
           try { sessionStorage.setItem('cexci_nombre', f.nombre.value); sessionStorage.setItem('cexci_correo', f.correo.value); } catch (e) {}
