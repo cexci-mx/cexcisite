@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solicitud de beca | CEXCI</title>
+<meta name="description" content="Solicitud de beca para el diplomado Mirar, escuchar, documentar.">
+<link rel="canonical" href="https://www.cexci.mx/solicitud-beca">
+<link rel="icon" href="favicon.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="CEXCI">
+<meta property="og:title" content="Solicitud de beca | CEXCI"><meta property="og:description" content="Solicitud de beca para el diplomado Mirar, escuchar, documentar."><meta property="og:url" content="https://www.cexci.mx/solicitud-beca">
+<meta property="og:image" content="https://www.cexci.mx/img/og-cexci.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="cexci.css">
+<link rel="stylesheet" href="talleres.css">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="CEXCI, inicio"><span class="logo">ce<i>x</i>ci</span><span>CEXCI</span></a>
+  <nav class="links" aria-label="Secciones">
+    <a href="talleres/index.html">Talleres</a><a href="diplomado.html">Diplomado</a><a href="molino.html">Molino</a><a href="canino.html">Cinema Canino</a><a href="cine-en-linea.html">Cine en línea</a><a href="/aula/">Aula</a><a href="index.html#nosotros">Nosotros</a><a class="donar" href="https://cexci.mx/apoyanos.html">♥ Donar</a>
+  </nav>
+  <button class="menu-btn" id="open" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Secciones" hidden>
+  <button class="close" id="close">Cerrar</button>
+  <nav style="display:flex;flex-direction:column">
+    <a class="item" href="talleres/index.html">Talleres</a>
+    <a class="item" href="diplomado.html">Diplomado</a>
+    <a class="item" href="molino.html">Molino</a>
+    <a class="item" href="canino.html">Cinema Canino</a>
+    <a class="item" href="cine-en-linea.html">Cine en línea</a>
+    <a class="item" href="/aula/">Aula</a>
+    <a class="item" href="index.html#nosotros">Nosotros</a>
+  </nav>
+  <div class="foot"><span>cexci.qro@gmail.com</span><span>+52 479 482 2386</span><a href="https://instagram.com/cexci.mx">@cexci.mx</a></div>
+</div>
+
+<main>
+  <section class="band on-menta thero" style="min-height:0">
+    <div class="inner">
+      <span class="tag">Diplomado Mirar, escuchar, documentar</span>
+      <h1 class="mega">Solicitud de beca</h1>
+      <p class="lede">Para quienes ya tuvieron su entrevista. Recibimos tu información hasta el 7 de febrero de 2027; los resultados se dan el 12 de febrero.</p>
+    </div>
+  </section>
+  <section class="band on-papel">
+    <div class="inner">
+      <form class="form" name="solicitud-beca" method="POST" action="/gracias-beca" data-netlify="true" netlify-honeypot="empresa">
+        <input type="hidden" name="form-name" value="solicitud-beca">
+        <p class="hp"><label>No llenes este campo <input name="empresa"></label></p>
+        <label>Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
+        <label>Correo <span class="opt">(el mismo de tu postulación)</span><input type="email" name="correo" autocomplete="email" required></label>
+        <label>Beca que solicitas
+          <select name="beca" required><option value="">Elige una opción</option><option value="100%">Beca del 100% (hay 2)</option><option value="50%">Beca del 50% (hay 3)</option><option value="25%">Beca del 25% (hay 4)</option></select></label>
+        <p class="small">Solo puedes solicitar una y participas únicamente por esa.</p>
+        <label>¿Por qué solicitas la beca?<textarea name="beca_motivos" id="bm" maxlength="1500" required></textarea></label>
+        <label>O, si lo prefieres, el enlace a un video de hasta 2 minutos en el que nos lo cuentes <span class="opt">(Google Drive o YouTube oculto)</span><input type="url" name="beca_video" id="bv" placeholder="https://"></label>
+        <label>Cuéntanos tu situación económica<textarea name="beca_situacion" maxlength="1000" required></textarea></label>
+        <label>¿Cómo se liga tu proyecto a tu territorio o comunidad?<textarea name="beca_territorio" maxlength="1000" required></textarea></label>
+        <label class="check"><input type="checkbox" name="beca_compromiso" value="sí" required>Me comprometo a terminar y entregar mi documental si recibo la beca.</label>
+        <label class="check"><input type="checkbox" name="datos" value="sí" required>Acepto que CEXCI use mis datos solo para dar seguimiento a mi solicitud.</label>
+        <button class="btn" type="submit">Enviar solicitud</button>
+      </form>
+      <script>document.getElementById('bv').addEventListener('input', function () { document.getElementById('bm').required = !this.value.trim(); });</script>
+    </div>
+  </section>
+</main>
+
+<footer class="band on-tinta">
+  <div class="inner">
+    <p class="mega" aria-hidden="true">CEXCI</p>
+    <div class="foot-cols">
+      <div><b>Centro de Experimentación Cinematográfica</b><span class="small">Querétaro, México</span></div>
+      <div><b>Escríbenos</b><span>cexci.qro@gmail.com</span><span>WhatsApp +52 479 482 2386</span><a class="link" href="https://instagram.com/cexci.mx">Instagram @cexci.mx</a></div>
+      <div><b>Secciones</b><a href="talleres/index.html">Talleres</a><a href="diplomado.html">Diplomado</a><a href="molino.html">Molino</a><a href="canino.html">Cinema Canino</a><a href="cine-en-linea.html">Cine en línea</a></div>
+    </div>
+    <p class="small" style="margin-top:28px">© 2027 CEXCI. Horarios del centro de México; precios en pesos mexicanos.</p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8824a9abda2a48f0a9745580e4fc8cbb"}'></script>
+<script src="site.js"></script>
+</body>
+</html>
