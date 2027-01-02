@@ -18,6 +18,16 @@
 <link rel="stylesheet" href="cexci.css">
 <link rel="stylesheet" href="talleres.css">
 <style>body{margin:0}[hidden]{display:none!important}</style>
+<!-- Píxel de Meta: mide visitas y postulaciones. Sin datos del formulario. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if (/(^|\.)cexci\.mx$/.test(location.hostname)) {
+  fbq('set', 'autoConfig', false, '1292656835841701');
+  fbq('init', '1292656835841701');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'Diplomado 2027' });
+}
+</script>
 </head>
 <body>
 <header class="top">
@@ -79,7 +89,7 @@
   <section id="inversion" class="band on-menta">
     <div class="inner">
       <h2 class="mega" style="font-size:clamp(2.4rem,7vw,6.4rem);margin-bottom:clamp(20px,3vw,36px)">Fechas e inversión</h2>
-      <dl class="big-facts"><div><dt>Postulaciones</dt><dd>Del 14 de diciembre de 2026 al 12 de marzo de 2027</dd></div><div><dt>Inicio</dt><dd>Sábado 10 de abril de 2027</dd></div><div><dt>Horario</dt><dd>Sábados de 10:00 a 13:00, por Zoom; tres sábados de clase y uno de pausa al mes</dd></div><div><dt>Vacaciones</dt><dd>Del 24 de julio al 7 de agosto</dd></div><div><dt>Fin de clases</dt><dd>Sábado 25 de septiembre (Día de proyectos)</dd></div><div><dt>Entrega del documental</dt><dd>Sábado 11 de diciembre de 2027</dd></div><div><dt>Cupo</dt><dd>Limitado</dd></div><div><dt>Constancia</dt><dd>Constancia de asistencia y diploma de CEXCI con folio al entregar tu documental. Programa independiente de formación, sin RVOE</dd></div></dl>
+      <dl class="big-facts"><div><dt>Postulaciones</dt><dd>Del 14 de diciembre de 2026 al 12 de marzo de 2027</dd></div><div><dt>Inicio</dt><dd>Sábado 10 de abril de 2027</dd></div><div><dt>Horario</dt><dd>Sábados de 10:00 a 13:00, por Zoom; tres sábados de clase y uno de pausa al mes</dd></div><div><dt>Vacaciones</dt><dd>Del 24 de julio al 7 de agosto</dd></div><div><dt>Fin de clases</dt><dd>Sábado 25 de septiembre (Día de proyectos)</dd></div><div><dt>Entrega del documental</dt><dd>Sábado 11 de diciembre de 2027</dd></div><div><dt>Cupo</dt><dd>Limitado</dd></div><div><dt>Constancia</dt><dd>Constancia de asistencia y diploma de CEXCI con folio al entregar tu documental</dd></div></dl>
       <div class="inscribe">
         <div>
           <h3 class="sub">Planes de pago (IVA incluido)</h3>
@@ -157,7 +167,7 @@
         if (bs && Date.now() >= Date.UTC(2027, 1, 1, 6)) { bs.innerHTML = '<option>No</option>'; bs.closest('label').hidden = true; document.getElementById('beca-nota').hidden = true; }
         var f = document.querySelector('form[name="postulacion-diplomado"]');
         if (f) f.addEventListener('submit', function () {
-          try { sessionStorage.setItem('cexci_nombre', f.nombre.value); sessionStorage.setItem('cexci_correo', f.correo.value); } catch (e) {}
+          try { sessionStorage.setItem('cexci_nombre', f.nombre.value); sessionStorage.setItem('cexci_correo', f.correo.value); sessionStorage.setItem('cexci_postulo', '1'); } catch (e) {}
         });
       }
       </script>
